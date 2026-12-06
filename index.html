@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://esm.sh; object-src 'none'; child-src 'none'; worker-src 'none'; media-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://esm.sh https://api.counterapi.dev; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; child-src 'none'; media-src 'none'; manifest-src 'none'; upgrade-insecure-requests;" />
   <title>RECONAUT V1 — Long-Endurance Fixed-Wing Autonomous Reconnaissance</title>
-  <link rel="icon" type="image/png" href="./image.png?v=3" referrerpolicy="no-referrer">
+  <link rel="icon" type="image/png" href="./image.png?v=3" referrerpolicy="no-referrer" />
+  <link rel="shortcut icon" type="image/png" href="./image.png?v=3" referrerpolicy="no-referrer" />
   <link rel="preconnect" href="https://fonts.googleapis.com" referrerpolicy="no-referrer" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin referrerpolicy="no-referrer" />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" referrerpolicy="no-referrer" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" referrerpolicy="no-referrer" />
   <script src="https://cdn.tailwindcss.com" referrerpolicy="no-referrer"></script>
   <script>
-    tailwind.config={theme:{extend:{colors:{canvas:'#FFFFFF',alabaster:'#F5F6F8',obsidian:'#0A0B0D',graphite:'#4A515B',caption:'#7A828E',hairline:'#E2E5EA',darkHairline:'#23272E',crimson:'#C81E1E'},fontFamily:{sans:['Inter','system-ui','sans-serif'],mono:['IBM Plex Mono','monospace']}}}};
+    tailwind.config={theme:{extend:{colors:{canvas:'#FFFFFF',alabaster:'#F5F6F8',obsidian:'#0A0B0D',graphite:'#4A515B',caption:'#7A828E',hairline:'#E2E5EA',darkHairline:'#23272E',crimson:'#B91C1C'},fontFamily:{sans:['Inter','system-ui','sans-serif'],mono:['IBM Plex Mono','monospace']}}}};
   </script>
   <script type="importmap">
     {"imports":{"three":"https://esm.sh/three@0.170.0","three/addons/":"https://esm.sh/three@0.170.0/examples/jsm/"}}
@@ -26,7 +27,7 @@
     .tracking-ed{letter-spacing:-0.03em}
     input[type="range"].eng-slider{-webkit-appearance:none;appearance:none;width:100%;height:1px;background:#C5CBD3;outline:none;cursor:pointer}
     input[type="range"].eng-slider::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:16px;background:#0A0B0D;border:none;cursor:pointer}
-    input[type="range"].eng-slider::-webkit-slider-thumb:hover{background:#C81E1E}
+    input[type="range"].eng-slider::-webkit-slider-thumb:hover{background:#B91C1C}
     input[type="range"].eng-slider::-moz-range-thumb{width:10px;height:16px;background:#0A0B0D;border:none;border-radius:0;cursor:pointer}
     .reveal{opacity:0;transform:translateY(12px);transition:opacity .55s cubic-bezier(.22,1,.36,1),transform .55s cubic-bezier(.22,1,.36,1)}
     .reveal.visible{opacity:1;transform:translateY(0)}
@@ -40,22 +41,28 @@
   <div id="toast" class="fixed bottom-16 right-6 z-50 hidden bg-obsidian text-white font-mono text-[11px] tracking-wider px-3.5 py-2 border border-obsidian"></div>
 
   <header class="fixed top-0 left-0 right-0 z-40 h-14 bg-canvas/95 backdrop-blur border-b border-hairline">
-    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 h-full flex items-center justify-between">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 h-full flex items-center justify-between gap-3">
       <a href="#viewport" class="flex items-center gap-3">
-        <span class="inline-flex items-center justify-center h-8 px-2 bg-[#1A2028] border border-hairline">
-          <img id="brand-logo" src="./image.png?v=3" alt="RECONAUT" class="h-6 w-auto object-contain" referrerpolicy="no-referrer" draggable="false" />
+        <span class="inline-flex items-center justify-center bg-[#1e242b] px-2.5 py-1 rounded">
+          <img id="brand-logo" src="./image.png?v=3" alt="RECONAUT" class="h-7 w-auto object-contain rounded-sm" referrerpolicy="no-referrer" draggable="false" />
         </span>
-        <span class="font-sans font-semibold text-sm tracking-[0.16em] text-obsidian">RECONAUT</span>
         <span class="font-mono text-[10px] text-caption hidden sm:inline">V1 // ISR</span>
       </a>
-      <nav class="hidden lg:flex items-center gap-8 font-mono text-[11px] tracking-[0.08em] text-graphite">
+      <nav class="hidden lg:flex items-center gap-7 font-mono text-[11px] tracking-[0.08em] text-graphite">
         <a href="#sec-gap" class="hover:text-obsidian transition-colors">ARCHITECTURE</a>
         <a href="#sec-core" class="hover:text-obsidian transition-colors">TECHNICAL CORE</a>
         <a href="#sec-markets" class="hover:text-obsidian transition-colors">MARKETS</a>
         <a href="#sec-matrix" class="hover:text-obsidian transition-colors">BENCHMARK</a>
         <a href="#sec-roadmap" class="hover:text-obsidian transition-colors">ROADMAP</a>
       </nav>
-      <a href="#sec-contact" class="font-mono text-[11px] tracking-[0.08em] px-4 py-2 bg-obsidian text-white hover:bg-graphite transition-colors">CONTACT</a>
+      <div class="flex items-center gap-2.5">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-hairline bg-alabaster font-mono text-[10px] tracking-[0.12em] text-graphite uppercase" title="Total Page Visits">
+          <span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>
+          <span>VISITS:</span>
+          <span id="visit-count" class="text-obsidian font-semibold tabular">--</span>
+        </div>
+        <a href="#sec-contact" class="font-mono text-[11px] tracking-[0.08em] px-4 py-2 bg-obsidian text-white hover:bg-graphite transition-colors">CONTACT</a>
+      </div>
     </div>
   </header>
 
@@ -64,11 +71,11 @@
 
     <div class="absolute top-6 left-5 sm:left-8 z-20 pointer-events-none max-w-md bg-canvas/85 backdrop-blur-md border border-hairline px-4 py-3">
       <div class="font-mono text-[10px] tracking-[0.14em] text-obsidian/85 mb-1 flex items-center gap-2">
-        <span id="hud-dot" class="w-1.5 h-1.5 bg-crimson inline-block"></span>
+        <span class="w-1.5 h-1.5 bg-crimson inline-block"></span>
         <span id="hud-phase">PRE-LAUNCH RAIL CHECK</span>
       </div>
       <h1 class="font-sans font-semibold text-2xl sm:text-4xl tracking-ed text-obsidian leading-none mb-1.5">RECONAUT V1</h1>
-      <p class="text-xs sm:text-sm text-obsidian/80 leading-relaxed">Long-endurance composite fixed-wing autonomous reconnaissance.</p>
+      <p class="font-mono text-[10px] tracking-[0.1em] text-obsidian/75">FIXED-WING AUTONOMOUS ISR PLATFORM</p>
     </div>
 
     <div class="absolute top-6 right-5 sm:right-8 z-20 pointer-events-none bg-canvas/88 backdrop-blur border border-hairline px-3.5 py-2.5 font-mono text-[10px] tabular text-obsidian space-y-1 hidden sm:block min-w-[205px]">
@@ -122,24 +129,24 @@
   <section class="bg-canvas border-b border-hairline">
     <div class="max-w-[1440px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-hairline">
       <div class="p-6 sm:p-8 reveal">
-        <div class="font-mono text-2xl sm:text-3xl font-medium text-obsidian tabular mb-1">120–180 min</div>
+        <div class="font-mono text-2xl sm:text-3xl font-medium text-obsidian tabular mb-1">120–180 MIN</div>
         <div class="text-xs font-medium text-obsidian">Continuous Mission Endurance</div>
         <div class="font-mono text-[10px] text-caption mt-0.5">3×–5× MULTI-ROTOR DURATION</div>
       </div>
       <div class="p-6 sm:p-8 reveal">
-        <div class="font-mono text-2xl sm:text-3xl font-medium text-obsidian tabular mb-1">100+ km</div>
+        <div class="font-mono text-2xl sm:text-3xl font-medium text-obsidian tabular mb-1">100+ KM</div>
         <div class="text-xs font-medium text-obsidian">Operational Sortie Range</div>
-        <div class="font-mono text-[10px] text-caption mt-0.5">50 KM+ MISSION RADIUS</div>
+        <div class="font-mono text-[10px] text-caption mt-0.5">SINGLE-MISSION COVERAGE</div>
       </div>
       <div class="p-6 sm:p-8 reveal">
-        <div class="font-mono text-2xl sm:text-3xl font-medium text-obsidian tabular mb-1">100 km/h</div>
-        <div class="text-xs font-medium text-obsidian">Real-Time Onboard Edge-AI</div>
+        <div class="font-mono text-2xl sm:text-3xl font-medium text-obsidian tabular mb-1">50 KM+</div>
+        <div class="text-xs font-medium text-obsidian">Area Coverage Radius</div>
+        <div class="font-mono text-[10px] text-caption mt-0.5">CORRIDOR &amp; COASTAL ISR</div>
+      </div>
+      <div class="p-6 sm:p-8 reveal">
+        <div class="font-mono text-2xl sm:text-3xl font-medium text-obsidian tabular mb-1">100 KM/H</div>
+        <div class="text-xs font-medium text-obsidian">Edge-AI Cruise Speed</div>
         <div class="font-mono text-[10px] text-caption mt-0.5">NVIDIA JETSON / ORIN</div>
-      </div>
-      <div class="p-6 sm:p-8 reveal">
-        <div class="font-mono text-2xl sm:text-3xl font-medium text-obsidian tabular mb-1">0 m</div>
-        <div class="text-xs font-medium text-obsidian">Runway Requirement</div>
-        <div class="font-mono text-[10px] text-caption mt-0.5">RAIL LAUNCH &amp; BELLY RECOVERY</div>
       </div>
     </div>
   </section>
@@ -174,7 +181,7 @@
           <div class="font-mono text-[10px] tracking-[0.1em] text-obsidian pb-3 mb-5 border-b border-obsidian flex justify-between">
             <span>RECONAUT ARCHITECTURE</span><span>FIXED-WING ISR</span>
           </div>
-          <div class="divide-y divide-hairline mb-8">
+          <div class="divide-y divide-hairline mb-6">
             <div class="py-4 first:pt-0">
               <div class="flex justify-between items-baseline mb-1"><h3 class="font-medium text-sm text-obsidian">High Endurance</h3><span class="font-mono text-[10px] text-obsidian font-medium">3×–5× DURATION</span></div>
               <p class="text-sm text-graphite leading-relaxed">High-aspect-ratio NACA-2412 composite wings generate efficient aerodynamic lift for 2+ hour sorties without battery swaps.</p>
@@ -186,6 +193,16 @@
             <div class="py-4">
               <div class="flex justify-between items-baseline mb-1"><h3 class="font-medium text-sm text-obsidian">Autonomous Recovery</h3><span class="font-mono text-[10px] text-obsidian font-medium">ZERO RUNWAY</span></div>
               <p class="text-sm text-graphite leading-relaxed">Vision-assisted belly-landing algorithms and handheld rail launch eliminate runways, heavy ground gear, and specialist pilot overhead.</p>
+            </div>
+          </div>
+          <div class="border border-hairline bg-alabaster p-4 space-y-3 font-mono text-[10px]">
+            <div>
+              <div class="flex justify-between mb-1"><span class="text-obsidian">RECONAUT FIXED-WING ENDURANCE</span><span class="text-obsidian">180 MIN</span></div>
+              <div class="w-full h-1.5 bg-hairline"><div class="h-full bg-obsidian" style="width:100%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="text-caption">STANDARD QUADCOPTER ENDURANCE</span><span class="text-caption">35 MIN</span></div>
+              <div class="w-full h-1.5 bg-hairline"><div class="h-full bg-caption" style="width:20%"></div></div>
             </div>
           </div>
         </div>
@@ -212,14 +229,14 @@
           <div>
             <div class="font-mono text-[10px] text-caption mb-3">02.2 // AIRFRAME</div>
             <h3 class="font-semibold text-base text-obsidian mb-2">Aerodynamic Optimization</h3>
-            <p class="text-sm text-graphite leading-relaxed">Chined composite monocoque and CFD-optimized NACA-2412 wings with blended winglets maximize Lift-to-Drag ratio while maintaining high-wind stability.</p>
+            <p class="text-sm text-graphite leading-relaxed">SolidWorks CFD-optimized chined composite monocoque and NACA-2412 wings with blended winglets maximize Lift-to-Drag ratio while maintaining high-wind stability.</p>
           </div>
           <div class="mt-5 pt-3 border-t border-hairline font-mono text-[10px] flex justify-between"><span>NACA-2412 + V-TAIL</span><span class="text-caption">CARBON / KEVLAR</span></div>
         </div>
         <div class="p-7 flex flex-col justify-between">
           <div>
             <div class="font-mono text-[10px] text-caption mb-3">02.3 // AVIONICS</div>
-            <h3 class="font-semibold text-base text-obsidian mb-2">Autonomous Avionics</h3>
+            <h3 class="font-semibold text-base text-obsidian mb-2">Advanced Avionics</h3>
             <p class="text-sm text-graphite leading-relaxed">Custom Python wrappers over ArduPilot/PX4 govern autonomous thermal-soaring and weather-adaptive energy management for extended persistence.</p>
           </div>
           <div class="mt-5 pt-3 border-t border-hairline font-mono text-[10px] flex justify-between"><span>ARDUPILOT / PX4</span><span class="text-caption">THERMAL SOAR</span></div>
@@ -228,7 +245,7 @@
 
       <div class="bg-canvas border border-hairline reveal">
         <div class="px-6 py-3.5 border-b border-hairline flex flex-wrap items-center justify-between gap-2">
-          <span class="font-mono text-[10px] tracking-[0.1em] text-obsidian font-medium">INTERACTIVE SUBSYSTEM INSPECTOR</span>
+          <span class="font-mono text-[10px] tracking-[0.1em] text-obsidian font-medium">INTERACTIVE SUBSYSTEM DIRECTORY</span>
           <span class="font-mono text-[10px] text-caption">SELECT A SUBSYSTEM TO DISASSEMBLE &amp; FOCUS IN 3D</span>
         </div>
         <div class="overflow-x-auto">
@@ -258,7 +275,10 @@
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 border border-hairline divide-y sm:divide-y-0 sm:divide-x divide-hairline reveal">
         <div class="p-7 flex flex-col justify-between">
           <div>
-            <div class="font-mono text-[10px] text-caption mb-4">01 // CORRIDORS</div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-[10px] text-caption">01 // CORRIDORS</span>
+              <svg class="w-5 h-5 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M7 8v8M17 8v8M12 6v12"/></svg>
+            </div>
             <h3 class="font-semibold text-base text-obsidian mb-2">Linear Infrastructure</h3>
             <p class="text-sm text-graphite leading-relaxed">Automated leak detection, right-of-way encroachment alerts, and structural inspection across thousands of miles of pipelines and rail lines.</p>
           </div>
@@ -266,7 +286,10 @@
         </div>
         <div class="p-7 flex flex-col justify-between">
           <div>
-            <div class="font-mono text-[10px] text-caption mb-4">02 // CONSERVATION</div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-[10px] text-caption">02 // CONSERVATION</span>
+              <svg class="w-5 h-5 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l7 14H5L12 3zM12 17v4"/></svg>
+            </div>
             <h3 class="font-semibold text-base text-obsidian mb-2">Environmental Protection</h3>
             <p class="text-sm text-graphite leading-relaxed">24/7 thermal and EO surveillance across national parks to detect illegal logging, poaching, and wildfire ignition in inaccessible terrain.</p>
           </div>
@@ -274,7 +297,10 @@
         </div>
         <div class="p-7 flex flex-col justify-between">
           <div>
-            <div class="font-mono text-[10px] text-caption mb-4">03 // SOVEREIGNTY</div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-[10px] text-caption">03 // SOVEREIGNTY</span>
+              <svg class="w-5 h-5 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>
+            </div>
             <h3 class="font-semibold text-base text-obsidian mb-2">Border &amp; Maritime Security</h3>
             <p class="text-sm text-graphite leading-relaxed">Long-range coastal and EEZ patrol with automated vessel classification, smuggling interdiction support, and continuous border monitoring.</p>
           </div>
@@ -282,7 +308,10 @@
         </div>
         <div class="p-7 flex flex-col justify-between">
           <div>
-            <div class="font-mono text-[10px] text-caption mb-4">04 // AGRITECH</div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-[10px] text-caption">04 // AGRITECH</span>
+              <svg class="w-5 h-5 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19h16M4 14l4-4 4 4 8-8"/></svg>
+            </div>
             <h3 class="font-semibold text-base text-obsidian mb-2">Precision Agriculture</h3>
             <p class="text-sm text-graphite leading-relaxed">Industrial-scale multispectral NDVI mapping to diagnose crop stress, irrigation faults, and pest pressure across thousands of acres.</p>
           </div>
@@ -358,13 +387,20 @@
     <div class="max-w-[1440px] mx-auto px-5 sm:px-8 py-20 lg:py-24">
       <div class="grid lg:grid-cols-12 gap-12">
         <div class="lg:col-span-7 reveal">
-          <div class="font-mono text-[10px] tracking-[0.12em] text-caption mb-2">06 / INVESTMENT &amp; PARTNERSHIPS</div>
+          <div class="font-mono text-[10px] tracking-[0.12em] text-caption mb-2">06 / THE ASK &amp; PARTNERSHIPS</div>
           <h2 class="font-sans font-semibold text-3xl sm:text-4xl tracking-ed text-obsidian mb-4">Early-Stage Prototype Program</h2>
-          <p class="text-sm text-graphite leading-relaxed mb-8 max-w-xl">Seeking early-stage capital to transition from validated aerodynamic design to carbon-fiber flight hardware, avionics integration, and field trials.</p>
+          <p class="text-sm text-graphite leading-relaxed mb-6 max-w-xl">Seeking early-stage capital to transition from validated aerodynamic design to carbon-fiber flight hardware, avionics integration, and field trials.</p>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-graphite mb-7 max-w-xl list-disc list-inside">
+            <li>Carbon fiber airframe construction and structural load testing</li>
+            <li>NVIDIA Jetson/Orin processing modules and EO/IR sensor integration</li>
+            <li>Long-range telemetry and Ground Control Station development</li>
+            <li>Flight testing infrastructure and airspace regulatory certification</li>
+            <li>Initial production tooling for limited-batch manufacturing</li>
+          </ul>
           <div class="grid grid-cols-3 border border-hairline bg-canvas divide-x divide-hairline max-w-xl">
             <div class="p-4"><div class="font-mono text-sm font-medium text-obsidian tabular">06 MO</div><div class="text-xs text-graphite mt-0.5">First Flight</div></div>
-            <div class="p-4"><div class="font-mono text-sm font-medium text-obsidian tabular">12 MO</div><div class="text-xs text-graphite mt-0.5">Field Trials</div></div>
-            <div class="p-4"><div class="font-mono text-sm font-medium text-obsidian tabular">18 MO</div><div class="text-xs text-graphite mt-0.5">Production</div></div>
+            <div class="p-4"><div class="font-mono text-sm font-medium text-obsidian tabular">12 MO</div><div class="text-xs text-graphite mt-0.5">Customer Trials</div></div>
+            <div class="p-4"><div class="font-mono text-sm font-medium text-obsidian tabular">18 MO</div><div class="text-xs text-graphite mt-0.5">Commercial Prod.</div></div>
           </div>
         </div>
         <div class="lg:col-span-5 reveal">
@@ -397,10 +433,12 @@
       </div>
     </div>
     <footer class="border-t border-hairline bg-canvas py-5">
-      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[10px] text-caption">
-        <div class="flex items-center gap-2.5">
-          <img src="./image.png?v=3" alt="RECONAUT" class="h-4 w-auto object-contain" referrerpolicy="no-referrer" draggable="false" />
-          <span>&copy; 2026 DEBRAJ GHOSH // RECONAUT. ALL RIGHTS RESERVED.</span>
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[10px] text-caption">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center bg-[#1e242b] px-2.5 py-1 rounded">
+            <img id="footer-logo" src="./image.png?v=3" alt="RECONAUT" class="h-5 w-auto object-contain rounded-sm" referrerpolicy="no-referrer" draggable="false" />
+          </span>
+          <span>&copy; 2026 Debraj Ghosh / RECONAUT. All Rights Reserved.</span>
         </div>
         <span class="hidden md:inline text-obsidian/60">STRICT CSP // ZERO-SINK DOM GUARD // NO-REFERRER</span>
         <span>LONG-ENDURANCE FIXED-WING AUTONOMOUS RECONNAISSANCE</span>
@@ -505,16 +543,46 @@
       }
     }).observe(document.documentElement, { childList: true, subtree: true, attributes: true });
 
-    const brandLogo = $('brand-logo');
-    if (brandLogo) {
-      brandLogo.addEventListener('error', () => {
-        const box = brandLogo.parentElement;
-        if (!box) return;
-        const badge = document.createElement('span');
-        badge.className = 'font-mono text-xs font-medium tracking-wider text-white';
-        badge.textContent = 'RT';
-        box.replaceChildren(badge);
-      }, { once: true });
+    for (const logoId of ['brand-logo', 'footer-logo']) {
+      const img = $(logoId);
+      if (img) {
+        img.addEventListener('error', () => {
+          const box = img.parentElement;
+          if (!box) return;
+          const badge = document.createElement('span');
+          badge.className = 'font-mono text-xs font-medium tracking-[0.16em] text-white px-1';
+          badge.textContent = 'RECONAUT';
+          box.replaceChildren(badge);
+        }, { once: true });
+      }
+    }
+
+    {
+      const visitEl = $('visit-count');
+      if (visitEl) {
+        const fmtCount = n => {
+          if (!Number.isFinite(n) || n < 0) return '--';
+          if (n < 1000) return String(Math.floor(n));
+          if (n < 1e6) return (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'K';
+          return (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+        };
+        const skey = 'rn_v1_counted';
+        let counted = false;
+        try { counted = sessionStorage.getItem(skey) === '1'; } catch {}
+        const apiUrl = counted
+          ? 'https://api.counterapi.dev/v1/reconaut-v1/visits'
+          : 'https://api.counterapi.dev/v1/reconaut-v1/visits/up';
+        fetch(apiUrl, { method: 'GET', mode: 'cors', cache: 'no-store', referrerPolicy: 'no-referrer' })
+          .then(r => r.ok ? r.json() : Promise.reject())
+          .then(d => {
+            const c = Number(d && d.count);
+            if (Number.isFinite(c)) {
+              visitEl.textContent = fmtCount(c);
+              if (!counted) { try { sessionStorage.setItem(skey, '1'); } catch {} }
+            }
+          })
+          .catch(() => { visitEl.textContent = '1'; });
+      }
     }
 
     const toastEl = $('toast');
@@ -546,7 +614,7 @@
       { id: 'RN-FC', name: 'Flight Controller (PX4)', mat: 'Isolated IMU Enclosure', mass: '0.09 kg', desc: 'Triple-redundant vibration-damped autopilot running autonomous thermal-soaring wrappers.' },
       { id: 'RN-BAT', name: '6S Li-Ion Structural Pack', mat: 'High-Density 21700 Array', mass: '0.78 kg', desc: 'Center-of-gravity battery module delivering 120–180 minutes of continuous endurance.' },
       { id: 'RN-SPAR', name: 'Recessed Carbon Main Spar', mat: 'Pultruded T700 Carbon', mass: '0.28 kg', desc: 'Internal wing box spar nested inside the 28% chord thickness envelope for high-G load paths.' },
-      { id: 'RN-EOIR', name: 'Ventral EO/IR & Laser Gimbal', mat: 'Anodized Ti / Sapphire / Ge', mass: '0.42 kg', desc: '2-axis stabilized multi-sensor ball with sapphire EO optics, germanium FLIR, and laser designator.' },
+      { id: 'RN-GIMBAL', name: 'Ventral EO/IR & Laser Gimbal', mat: 'Anodized Ti / Sapphire / Ge', mass: '0.42 kg', desc: '2-axis stabilized multi-sensor ball with sapphire EO optics, germanium FLIR, and laser designator.' },
       { id: 'RN-ORD', name: 'Under-Wing Micro-Missiles', mat: 'Composite / Ruby Seeker', mass: '0.48 kg', desc: 'Low-observable precision-guided micro-munitions mounted on swept carbon airfoil pylons.' }
     ]);
 
@@ -786,7 +854,7 @@
     const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const makeDecalMat = isWing => {
       const tex = new THREE.CanvasTexture(makeCanvas(1024, 256, g => {
-        g.fillStyle = '#C81E1E'; g.fillRect(48, 178, isWing ? 132 : 96, 10);
+        g.fillStyle = '#B91C1C'; g.fillRect(48, 178, isWing ? 132 : 96, 10);
         g.fillStyle = 'rgba(15,18,24,0.28)'; g.fillRect(isWing ? 194 : 158, 181, isWing ? 780 : 816, 4);
         g.fillStyle = '#111419';
         g.font = `700 ${isWing ? 104 : 112}px "Inter","IBM Plex Mono",sans-serif`;
@@ -1107,7 +1175,7 @@
       las.position.set(0.018, -0.022, 0.055);
       gimbalBall.add(ball, eo, flir, las);
       g.add(collar, yoke, gimbalBall);
-      addPart('RN-EOIR', g, new THREE.Vector3(0, -0.58, 0.25));
+      addPart('RN-GIMBAL', g, new THREE.Vector3(0, -0.58, 0.25));
     }
 
     const missiles = [];
@@ -1117,7 +1185,7 @@
       const mBodyGeo = new THREE.CylinderGeometry(0.022, 0.022, 0.44, 14); mBodyGeo.rotateX(Math.PI / 2);
       const mDomeGeo = new THREE.SphereGeometry(0.022, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.5); mDomeGeo.rotateX(Math.PI / 2);
       const mBandGeo = new THREE.CylinderGeometry(0.0225, 0.0225, 0.016, 14); mBandGeo.rotateX(Math.PI / 2);
-      const mBandMat = new THREE.MeshBasicMaterial({ color: 0xC81E1E });
+      const mBandMat = new THREE.MeshBasicMaterial({ color: 0xB91C1C });
       const mMidGeo = new THREE.BoxGeometry(0.11, 0.004, 0.06);
       const mFinGeo = new THREE.BoxGeometry(0.09, 0.004, 0.05);
       for (const side of [-1, 1]) {
@@ -1186,15 +1254,16 @@
 
     function sampleRidge(x, z) {
       const zk = z * KZ, zk2 = zk * 2;
-      const distRiver = Math.abs(x - (Math.sin(zk) * 7.2 + Math.cos(zk2) * 2.8));
-      const riverCarve = Math.exp(-((distRiver / 6.2) ** 2)) * 3.95;
-      const bayCarve = Math.exp(-(((x - 19) / 10.5) ** 2)) * (2.5 + Math.sin(zk) * 1.3);
+      const dr = Math.abs(x - (Math.sin(zk) * 7.2 + Math.cos(zk2) * 2.8)) / 6.2;
+      const db = (x - 19) / 10.5;
+      const riverCarve = Math.exp(-(dr * dr)) * 3.95;
+      const bayCarve = Math.exp(-(db * db)) * (2.5 + Math.sin(zk) * 1.3);
       const macro = Math.sin(x * 0.055) * Math.cos(zk) * 2.5 + Math.cos(x * 0.088 - zk2) * 1.55 + Math.sin(x * 0.14 + zk * 3) * 0.72;
       const ridged = (1 - Math.abs(Math.sin(x * 0.11 + zk2))) * 0.75;
       const detail = Math.sin(x * 0.27 + zk * 4) * 0.24 + Math.cos(x * 0.39 - zk * 5) * 0.15 + Math.sin(x * 0.62 + zk * 7) * 0.07;
       const flank = Math.max(0, Math.abs(x) - 8);
       const lift = Math.min(8.4, Math.pow(flank / 22, 1.52) * 6);
-      let y = -3.35 + macro + ridged + detail + lift - riverCarve - bayCarve;
+      const y = -3.35 + macro + ridged + detail + lift - riverCarve - bayCarve;
       return Math.abs(x) < 7.5 ? Math.min(y, -1.75) : y;
     }
 
@@ -1266,13 +1335,13 @@
     scene.add(studioFloor);
 
     const laserGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, -4, 0)]);
-    const laserLine = new THREE.Line(laserGeo, new THREE.LineBasicMaterial({ color: 0xC81E1E, transparent: true, opacity: 0.82 }));
+    const laserLine = new THREE.Line(laserGeo, new THREE.LineBasicMaterial({ color: 0xB91C1C, transparent: true, opacity: 0.82 }));
     laserLine.visible = false;
     laserLine.frustumCulled = false;
     scene.add(laserLine);
 
     const targetMark = new THREE.Group();
-    const reticleMat = new THREE.MeshBasicMaterial({ color: 0xC81E1E, side: THREE.DoubleSide, transparent: true, opacity: 0.92, depthWrite: false });
+    const reticleMat = new THREE.MeshBasicMaterial({ color: 0xB91C1C, side: THREE.DoubleSide, transparent: true, opacity: 0.92, depthWrite: false });
     const outerRing = new THREE.Mesh(new THREE.RingGeometry(0.24, 0.27, 32), reticleMat); outerRing.rotation.x = -Math.PI / 2;
     const centerDot = new THREE.Mesh(new THREE.CircleGeometry(0.038, 16), reticleMat); centerDot.rotation.x = -Math.PI / 2;
     targetMark.add(outerRing, centerDot);
