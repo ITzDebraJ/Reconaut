@@ -1319,19 +1319,21 @@
       const profile = naca4(0, 0, 0.10, 12);
       const ring = profile.length;
       const pos = [], uvs = [], idx = [];
-      const span = 0.72, segs = 8;
-      const sweep = 25 * Math.PI / 180;
-      for (let s = 0; s <= segs; s++) {
-        const u = s / segs;
-        const x = side * u * span;
-        const z = -u * span * Math.tan(sweep);
-        const chord = THREE.MathUtils.lerp(0.28, 0.13, u);
+      const span = 0.68, segs = 8;
+      const sweep = 18 * Math.PI / 180;
+      const totalSegs = segs + 1;
+      for (let s = 0; s <= totalSegs; s++) {
+        const isCap = s === totalSegs;
+        const u = isCap ? 1.0 : s / segs;
+        const x = side * (u * span + (isCap ? 0.012 : 0));
+        const z = -(u * span + (isCap ? 0.012 : 0)) * Math.tan(sweep) - (isCap ? 0.012 : 0);
+        const chord = isCap ? 0.01 : THREE.MathUtils.lerp(0.26, 0.13, u);
         for (let i = 0; i < ring; i++) {
           pos.push(x, profile[i][1] * chord, (0.3 - profile[i][0]) * chord + z);
           uvs.push(u, i / (ring - 1));
         }
       }
-      for (let s = 0; s < segs; s++) {
+      for (let s = 0; s < totalSegs; s++) {
         for (let i = 0; i < ring - 1; i++) {
           const a = s * ring + i, b = (s + 1) * ring + i, c = (s + 1) * ring + i + 1, d = s * ring + i + 1;
           if (side === 1) idx.push(a, d, b, b, d, c);
@@ -1372,9 +1374,9 @@
       scoop.position.set(0, 0.135, -0.28);
       g.add(scoop);
       // Rear motor nacelle ring
-      const nacelle = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.052, 0.08, 20), matTitanium);
+      const nacelle = new THREE.Mesh(new THREE.CylinderGeometry(0.056, 0.050, 0.10, 20), matTitanium);
       nacelle.rotation.x = Math.PI / 2;
-      nacelle.position.set(0, 0.032, -1.36);
+      nacelle.position.set(0, 0.032, -1.38);
       g.add(nacelle);
       // Dorsal GNSS / SATCOM puck antenna
       const satPuck = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.048, 0.016, 20), matCarbon);
@@ -1469,50 +1471,52 @@
     const ruddervators = [];
     {
       const g = new THREE.Group();
-      g.position.set(0, 0.032, -1.16);
+      g.position.set(0, 0.024, -0.94);
+      const teSweep = Math.atan2(0.1299, 0.68);
       [-1, 1].forEach(side => {
         const finG = new THREE.Group();
         finG.rotation.z = side * (38 * Math.PI / 180);
         finG.add(new THREE.Mesh(buildVTailFin(side), matComposite));
         const rvPivot = new THREE.Group();
-        rvPivot.position.set(side * 0.36, 0, -0.26);
-        rvPivot.rotation.y = side * (25 * Math.PI / 180);
-        const rvMesh = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.01, 0.06), matCarbon);
-        rvMesh.position.z = -0.03;
+        rvPivot.position.set(side * 0.374, 0, -0.2535);
+        rvPivot.rotation.y = side * teSweep;
+        const rvMesh = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.011, 0.044), matCarbon);
+        rvMesh.position.z = -0.016;
         rvPivot.add(rvMesh);
         finG.add(rvPivot);
         ruddervators.push({ pivot: rvPivot, side });
         g.add(finG);
       });
       // Ventral carbon tail skid/fin
-      const vFin = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.14, 0.22), matCarbon);
-      vFin.position.set(0, -0.09, -0.04);
+      const vFin = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.13, 0.20), matCarbon);
+      vFin.position.set(0, -0.095, -0.06);
       g.add(vFin);
-      addPart('RN-VTAIL', g, new THREE.Vector3(0, 0.18, -0.68));
+      addPart('RN-VTAIL', g, new THREE.Vector3(0, 0.24, -0.42));
     }
 
     // 6. Pusher Powertrain (Parabolic Carbon Spinner + Twisted Blades + Radial Blur Disc)
     const propGroup = new THREE.Group();
-    propGroup.position.set(0, 0.032, -1.40);
+    propGroup.position.set(0, 0.032, -1.435);
     const spinnerPts = [];
     for (let i = 0; i <= 10; i++) {
       const t = i / 10;
-      spinnerPts.push(new THREE.Vector2(Math.max(0.002, 0.052 * Math.sqrt(1 - t)), -t * 0.13));
+      spinnerPts.push(new THREE.Vector2(Math.max(0.002, 0.050 * Math.sqrt(1 - t)), -t * 0.12));
     }
     const spinnerGeo = new THREE.LatheGeometry(spinnerPts, 20);
     spinnerGeo.rotateX(Math.PI / 2);
     propGroup.add(new THREE.Mesh(spinnerGeo, matCarbon));
 
     for (let b = 0; b < 2; b++) {
-      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.34, 0.007), matCarbon);
-      blade.position.y = b === 0 ? 0.18 : -0.18;
+      const blade = new THREE.Mesh(new THREE.BoxGeometry(0.034, 0.31, 0.007), matCarbon);
+      blade.position.set(0, b === 0 ? 0.165 : -0.165, -0.03);
       blade.rotation.y = b === 0 ? 0.34 : -0.34;
       propGroup.add(blade);
     }
     const blurMat = new THREE.MeshBasicMaterial({ color: 0x1B1F26, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false });
-    const blurDisc = new THREE.Mesh(new THREE.RingGeometry(0.05, 0.35, 32), blurMat);
+    const blurDisc = new THREE.Mesh(new THREE.RingGeometry(0.045, 0.32, 32), blurMat);
+    blurDisc.position.z = -0.03;
     propGroup.add(blurDisc);
-    droneRoot.add(propGroup);
+    addPart('RN-PROP', propGroup, new THREE.Vector3(0, 0.03, -0.88));
 
     // 7. Precision Multi-Sensor EO/IR & Laser Gimbal Turret
     const gimbalBall = new THREE.Group();
