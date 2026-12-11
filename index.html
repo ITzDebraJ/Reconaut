@@ -6,12 +6,57 @@
   <meta name="referrer" content="no-referrer" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://esm.sh; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://esm.sh https://api.counterapi.dev; object-src 'none'; base-uri 'none'; form-action 'none'; worker-src 'none'; child-src 'none'; media-src 'none'; manifest-src 'none'; upgrade-insecure-requests;" />
-  <title>RECONAUT V1 — Long-Endurance Fixed-Wing Autonomous Reconnaissance</title>
+  <title>RECONAUT V1 | Long-Endurance Fixed-Wing Autonomous Drone</title>
+  <meta name="description" content="RECONAUT V1 is a composite fixed-wing autonomous UAV built for 2–3 hour flights, 100+ km range, handheld rail launch, and real-time onboard NVIDIA Jetson edge-AI processing." />
+  <meta name="keywords" content="fixed-wing UAV, autonomous reconnaissance drone, long-endurance drone, RECONAUT V1, edge-AI drone, rail-launched UAV, industrial inspection drone, NACA-2412 composite UAV" />
+  <meta name="author" content="Debraj Ghosh" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="canonical" href="https://itzdebraj.github.io/Reconaut/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="RECONAUT" />
+  <meta property="og:title" content="RECONAUT V1 | Long-Endurance Fixed-Wing Autonomous Drone" />
+  <meta property="og:description" content="A composite fixed-wing drone built to fly for 2–3 hours, cover over 100 km, and run real-time edge AI onboard without a runway." />
+  <meta property="og:url" content="https://itzdebraj.github.io/Reconaut/" />
+  <meta property="og:image" content="https://itzdebraj.github.io/Reconaut/image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RECONAUT V1 | Long-Endurance Fixed-Wing Autonomous Drone" />
+  <meta name="twitter:description" content="Composite fixed-wing autonomous UAV with 2–3 hour endurance, 100+ km range, and onboard NVIDIA Jetson edge AI." />
+  <meta name="twitter:image" content="https://itzdebraj.github.io/Reconaut/image.png" />
   <link rel="icon" type="image/png" href="./image.png?v=3" referrerpolicy="no-referrer" />
   <link rel="shortcut icon" type="image/png" href="./image.png?v=3" referrerpolicy="no-referrer" />
   <link rel="preconnect" href="https://fonts.googleapis.com" referrerpolicy="no-referrer" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin referrerpolicy="no-referrer" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" referrerpolicy="no-referrer" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "RECONAUT",
+          "url": "https://itzdebraj.github.io/Reconaut/",
+          "logo": "https://itzdebraj.github.io/Reconaut/image.png",
+          "founder": {
+            "@type": "Person",
+            "name": "Debraj Ghosh",
+            "jobTitle": "Founder & Principal Engineer",
+            "sameAs": "https://www.linkedin.com/in/debraj23"
+          },
+          "sameAs": ["https://www.linkedin.com/in/debraj23"]
+        },
+        {
+          "@type": "Product",
+          "name": "RECONAUT V1",
+          "description": "Long-endurance composite fixed-wing autonomous UAV with NACA-2412 wings, 2–3 hour flight endurance, 100+ km range, handheld rail launch, and onboard NVIDIA Jetson Orin edge AI.",
+          "brand": { "@type": "Brand", "name": "RECONAUT" },
+          "category": "Unmanned Aerial Vehicle",
+          "image": "https://itzdebraj.github.io/Reconaut/image.png",
+          "url": "https://itzdebraj.github.io/Reconaut/"
+        }
+      ]
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com" referrerpolicy="no-referrer"></script>
   <script>
     tailwind.config={theme:{extend:{colors:{canvas:'#FFFFFF',alabaster:'#F5F6F8',obsidian:'#0A0B0D',graphite:'#4A515B',caption:'#7A828E',hairline:'#E2E5EA',darkHairline:'#23272E',crimson:'#B91C1C'},fontFamily:{sans:['Inter','system-ui','sans-serif'],mono:['IBM Plex Mono','monospace']}}}};
@@ -38,413 +83,419 @@
   </style>
 </head>
 <body class="bg-canvas text-obsidian">
-  <div id="toast" class="fixed bottom-16 right-6 z-50 hidden bg-obsidian text-white font-mono text-[11px] tracking-wider px-3.5 py-2 border border-obsidian"></div>
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-16 right-6 z-50 hidden bg-obsidian text-white font-mono text-[11px] tracking-wider px-3.5 py-2 border border-obsidian"></div>
 
   <header class="fixed top-0 left-0 right-0 z-40 h-14 bg-canvas/95 backdrop-blur border-b border-hairline">
     <div class="max-w-[1440px] mx-auto px-5 sm:px-8 h-full flex items-center justify-between gap-3">
-      <a href="#viewport" class="flex items-center gap-3">
-        <span class="inline-flex items-center justify-center bg-[#1e242b] px-2.5 py-1 rounded">
+      <a href="#viewport" class="flex items-center gap-3" aria-label="RECONAUT V1 Home">
+        <span class="inline-flex items-center justify-center bg-[#161B22] px-2 py-1 rounded-sm">
           <img id="brand-logo" src="./image.png?v=3" alt="RECONAUT" class="h-7 w-auto object-contain rounded-sm" referrerpolicy="no-referrer" draggable="false" />
         </span>
-        <span class="font-mono text-[10px] text-caption hidden sm:inline">V1 // ISR</span>
+        <span class="font-mono text-[10px] text-caption hidden sm:inline">V1 // UAV</span>
       </a>
-      <nav class="hidden lg:flex items-center gap-7 font-mono text-[11px] tracking-[0.08em] text-graphite">
-        <a href="#sec-gap" class="hover:text-obsidian transition-colors">ARCHITECTURE</a>
-        <a href="#sec-core" class="hover:text-obsidian transition-colors">TECHNICAL CORE</a>
-        <a href="#sec-markets" class="hover:text-obsidian transition-colors">MARKETS</a>
-        <a href="#sec-matrix" class="hover:text-obsidian transition-colors">BENCHMARK</a>
+      <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-7 font-mono text-[11px] tracking-[0.08em] text-graphite">
+        <a href="#sec-why" class="hover:text-obsidian transition-colors">WHY FIXED-WING</a>
+        <a href="#sec-airframe" class="hover:text-obsidian transition-colors">AIRFRAME</a>
+        <a href="#sec-uses" class="hover:text-obsidian transition-colors">USE CASES</a>
+        <a href="#sec-compare" class="hover:text-obsidian transition-colors">COMPARE</a>
         <a href="#sec-roadmap" class="hover:text-obsidian transition-colors">ROADMAP</a>
       </nav>
-      <div class="flex items-center gap-2.5">
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-hairline bg-alabaster font-mono text-[10px] tracking-[0.12em] text-graphite uppercase" title="Total Page Visits">
-          <span class="w-1.5 h-1.5 rounded-full bg-crimson"></span>
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-hairline bg-alabaster font-mono text-[10px] tracking-[0.12em] text-graphite uppercase" title="Total page visits">
+          <span class="w-1.5 h-1.5 rounded-full bg-crimson" aria-hidden="true"></span>
           <span>VISITS:</span>
           <span id="visit-count" class="text-obsidian font-semibold tabular">--</span>
         </div>
-        <a href="#sec-contact" class="font-mono text-[11px] tracking-[0.08em] px-4 py-2 bg-obsidian text-white hover:bg-graphite transition-colors">CONTACT</a>
+        <a href="#sec-contact" class="hidden sm:inline-block font-mono text-[11px] tracking-[0.08em] px-4 py-2 bg-obsidian text-white hover:bg-graphite transition-colors">GET IN TOUCH</a>
+        <button id="btn-mobile-menu" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav" class="lg:hidden inline-flex items-center justify-center w-9 h-9 border border-hairline bg-canvas text-obsidian hover:bg-alabaster cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
       </div>
     </div>
+    <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden lg:hidden bg-canvas border-b border-hairline px-5 py-4 space-y-2.5 font-mono text-xs tracking-[0.08em] text-graphite">
+      <a href="#sec-why" class="block py-1 hover:text-obsidian">WHY FIXED-WING</a>
+      <a href="#sec-airframe" class="block py-1 hover:text-obsidian">AIRFRAME</a>
+      <a href="#sec-uses" class="block py-1 hover:text-obsidian">USE CASES</a>
+      <a href="#sec-compare" class="block py-1 hover:text-obsidian">COMPARE</a>
+      <a href="#sec-roadmap" class="block py-1 hover:text-obsidian">ROADMAP</a>
+      <a href="#sec-contact" class="block pt-2 border-t border-hairline text-obsidian font-medium">GET IN TOUCH</a>
+    </nav>
   </header>
 
-  <section id="viewport" class="relative w-full mt-14 bg-[#C5CFD9] border-b border-hairline" style="height:clamp(600px,86vh,840px)">
-    <div id="webgl-mount" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></div>
+  <main>
+    <section id="viewport" aria-label="Interactive 3D RECONAUT V1 showcase" class="relative w-full mt-14 bg-[#C5CFD9] border-b border-hairline" style="height:clamp(600px,86vh,840px)">
+      <div id="webgl-mount" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></div>
 
-    <div class="absolute top-6 left-5 sm:left-8 z-20 pointer-events-none max-w-md bg-canvas/85 backdrop-blur-md border border-hairline px-4 py-3">
-      <div class="font-mono text-[10px] tracking-[0.14em] text-obsidian/85 mb-1 flex items-center gap-2">
-        <span class="w-1.5 h-1.5 bg-crimson inline-block"></span>
-        <span id="hud-phase">PRE-LAUNCH RAIL CHECK</span>
-      </div>
-      <h1 class="font-sans font-semibold text-2xl sm:text-4xl tracking-ed text-obsidian leading-none mb-1.5">RECONAUT V1</h1>
-      <p class="font-mono text-[10px] tracking-[0.1em] text-obsidian/75">FIXED-WING AUTONOMOUS ISR PLATFORM</p>
-    </div>
-
-    <div class="absolute top-6 right-5 sm:right-8 z-20 pointer-events-none bg-canvas/88 backdrop-blur border border-hairline px-3.5 py-2.5 font-mono text-[10px] tabular text-obsidian space-y-1 hidden sm:block min-w-[205px]">
-      <div class="flex justify-between gap-4"><span class="text-caption">IAS</span><span id="tel-ias">00.0 KM/H</span></div>
-      <div class="flex justify-between gap-4"><span class="text-caption">AGL</span><span id="tel-agl">001.8 M</span></div>
-      <div class="flex justify-between gap-4"><span class="text-caption">BANK</span><span id="tel-bank">+00.0°</span></div>
-      <div class="flex justify-between gap-4"><span class="text-caption">DESIGNATOR</span><span id="tel-tgt">STANDBY</span></div>
-      <div class="flex justify-between gap-4"><span class="text-caption">ORDNANCE</span><span id="tel-ord" class="text-crimson">2 / 2 ARMED</span></div>
-    </div>
-
-    <aside id="inspector-card" class="hidden absolute top-36 right-5 sm:right-8 z-30 w-[290px] bg-canvas border border-obsidian">
-      <div class="px-4 py-2.5 border-b border-hairline flex items-center justify-between">
-        <span id="insp-id" class="font-mono text-[10px] font-medium text-crimson tracking-wider">RN-AI</span>
-        <button id="insp-close" type="button" class="font-mono text-[10px] text-caption hover:text-obsidian cursor-pointer">CLOSE</button>
-      </div>
-      <div class="p-4 space-y-2.5">
-        <h2 id="insp-name" class="font-sans font-semibold text-sm text-obsidian"></h2>
-        <p id="insp-desc" class="text-xs text-graphite leading-relaxed"></p>
-        <div class="pt-2.5 border-t border-hairline flex justify-between font-mono text-[10px]">
-          <span id="insp-mat" class="text-obsidian"></span>
-          <span id="insp-mass" class="text-caption tabular"></span>
+      <div class="absolute top-6 left-5 sm:left-8 z-20 pointer-events-none max-w-md bg-canvas/88 backdrop-blur-md border border-hairline px-4 py-3">
+        <div class="font-mono text-[10px] tracking-[0.14em] text-obsidian/85 mb-1 flex items-center gap-2">
+          <span class="w-1.5 h-1.5 bg-crimson inline-block" aria-hidden="true"></span>
+          <span id="hud-phase">PRE-LAUNCH RAIL CHECK</span>
         </div>
+        <h1 class="font-sans font-semibold text-2xl sm:text-4xl tracking-ed text-obsidian leading-none mb-1.5">RECONAUT V1</h1>
+        <p class="text-xs sm:text-sm text-obsidian/80 leading-relaxed">A composite fixed-wing drone built to fly for hours, cover over 100 km, and process video onboard without a runway.</p>
       </div>
-    </aside>
 
-    <div class="absolute bottom-0 left-0 right-0 z-30 bg-canvas/95 backdrop-blur border-t border-hairline">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-2">
-          <button id="btn-replay" type="button" class="font-mono text-[10px] tracking-[0.08em] px-3 py-1.5 bg-obsidian text-white hover:bg-graphite cursor-pointer transition-colors">REPLAY LAUNCH</button>
-          <button id="btn-ordnance" type="button" class="font-mono text-[10px] tracking-[0.08em] px-3 py-1.5 border border-crimson text-crimson hover:bg-crimson hover:text-white cursor-pointer transition-colors">LAUNCH ORDNANCE</button>
+      <div class="absolute top-6 right-5 sm:right-8 z-20 pointer-events-none bg-canvas/88 backdrop-blur border border-hairline px-3.5 py-2.5 font-mono text-[10px] tabular text-obsidian space-y-1 hidden sm:block min-w-[205px]">
+        <div class="flex justify-between gap-4"><span class="text-caption">IAS</span><span id="tel-ias">00.0 KM/H</span></div>
+        <div class="flex justify-between gap-4"><span class="text-caption">AGL</span><span id="tel-agl">001.8 M</span></div>
+        <div class="flex justify-between gap-4"><span class="text-caption">BANK</span><span id="tel-bank">+00.0°</span></div>
+        <div class="flex justify-between gap-4"><span class="text-caption">DESIGNATOR</span><span id="tel-tgt">STANDBY</span></div>
+        <div class="flex justify-between gap-4"><span class="text-caption">ORDNANCE</span><span id="tel-ord" class="text-crimson">2 / 2 ARMED</span></div>
+      </div>
+
+      <aside id="inspector-card" aria-label="Selected part details" class="hidden absolute top-36 right-5 sm:right-8 z-30 w-[290px] bg-canvas border border-obsidian">
+        <div class="px-4 py-2.5 border-b border-hairline flex items-center justify-between">
+          <span id="insp-id" class="font-mono text-[10px] font-medium text-crimson tracking-wider">RN-AI</span>
+          <button id="insp-close" type="button" class="font-mono text-[10px] text-caption hover:text-obsidian cursor-pointer">CLOSE</button>
         </div>
-        <div class="flex items-center gap-3 flex-1 min-w-[180px] max-w-xs">
-          <span class="font-mono text-[10px] tracking-[0.08em] text-caption whitespace-nowrap">DISASSEMBLE</span>
-          <input id="explode-slider" type="range" min="0" max="100" value="0" class="eng-slider" aria-label="Disassemble airframe" />
-          <span id="explode-val" class="font-mono text-[11px] font-medium text-obsidian tabular w-9 text-right">00%</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <div class="hidden sm:flex items-center border border-hairline divide-x divide-hairline">
-            <button id="btn-zoom-out" type="button" title="Zoom out" class="font-mono text-[11px] px-2.5 py-1.5 bg-canvas text-graphite hover:text-obsidian cursor-pointer transition-colors">&#8722;</button>
-            <button id="btn-zoom-in" type="button" title="Zoom in" class="font-mono text-[11px] px-2.5 py-1.5 bg-canvas text-graphite hover:text-obsidian cursor-pointer transition-colors">+</button>
-          </div>
-          <div class="flex items-center border border-hairline divide-x divide-hairline">
-            <button id="btn-gnd-terrain" type="button" class="font-mono text-[10px] tracking-[0.08em] px-3 py-1.5 bg-obsidian text-white cursor-pointer transition-colors">TERRAIN</button>
-            <button id="btn-gnd-studio" type="button" class="font-mono text-[10px] tracking-[0.08em] px-3 py-1.5 bg-canvas text-graphite hover:text-obsidian cursor-pointer transition-colors">STUDIO</button>
+        <div class="p-4 space-y-2.5">
+          <h2 id="insp-name" class="font-sans font-semibold text-sm text-obsidian"></h2>
+          <p id="insp-desc" class="text-xs text-graphite leading-relaxed"></p>
+          <div class="pt-2.5 border-t border-hairline flex justify-between font-mono text-[10px]">
+            <span id="insp-mat" class="text-obsidian"></span>
+            <span id="insp-mass" class="text-caption tabular"></span>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </aside>
 
-  <section class="bg-canvas border-b border-hairline">
-    <div class="max-w-[1440px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-hairline">
-      <div class="p-6 sm:p-8 reveal">
-        <div class="font-mono text-2xl sm:text-3xl font-medium text-obsidian tabular mb-1">120–180 MIN</div>
-        <div class="text-xs font-medium text-obsidian">Continuous Mission Endurance</div>
-        <div class="font-mono text-[10px] text-caption mt-0.5">3×–5× MULTI-ROTOR DURATION</div>
-      </div>
-      <div class="p-6 sm:p-8 reveal">
-        <div class="font-mono text-2xl sm:text-3xl font-medium text-obsidian tabular mb-1">100+ KM</div>
-        <div class="text-xs font-medium text-obsidian">Operational Sortie Range</div>
-        <div class="font-mono text-[10px] text-caption mt-0.5">SINGLE-MISSION COVERAGE</div>
-      </div>
-      <div class="p-6 sm:p-8 reveal">
-        <div class="font-mono text-2xl sm:text-3xl font-medium text-obsidian tabular mb-1">50 KM+</div>
-        <div class="text-xs font-medium text-obsidian">Area Coverage Radius</div>
-        <div class="font-mono text-[10px] text-caption mt-0.5">CORRIDOR &amp; COASTAL ISR</div>
-      </div>
-      <div class="p-6 sm:p-8 reveal">
-        <div class="font-mono text-2xl sm:text-3xl font-medium text-obsidian tabular mb-1">100 KM/H</div>
-        <div class="text-xs font-medium text-obsidian">Edge-AI Cruise Speed</div>
-        <div class="font-mono text-[10px] text-caption mt-0.5">NVIDIA JETSON / ORIN</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="sec-gap" class="bg-canvas border-b border-hairline">
-    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 py-20 lg:py-24">
-      <div class="mb-12 reveal">
-        <div class="font-mono text-[10px] tracking-[0.12em] text-caption mb-2">01 / OPERATIONAL ARCHITECTURE</div>
-        <h2 class="font-sans font-semibold text-3xl sm:text-4xl tracking-ed text-obsidian">Operational Gap &amp; Fixed-Wing Advantage</h2>
-      </div>
-      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
-        <div class="reveal">
-          <div class="font-mono text-[10px] tracking-[0.1em] text-caption pb-3 mb-5 border-b border-obsidian flex justify-between">
-            <span>CURRENT LIMITATIONS</span><span>MULTI-ROTOR CEILING</span>
+      <div class="absolute bottom-0 left-0 right-0 z-30 bg-canvas/95 backdrop-blur border-t border-hairline">
+        <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-2.5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button id="btn-replay" type="button" class="font-mono text-[10px] tracking-[0.08em] px-3 py-1.5 bg-obsidian text-white hover:bg-graphite cursor-pointer transition-colors">REPLAY LAUNCH</button>
+            <button id="btn-ordnance" type="button" class="font-mono text-[10px] tracking-[0.08em] px-3 py-1.5 border border-crimson text-crimson hover:bg-crimson hover:text-white cursor-pointer transition-colors">LAUNCH ORDNANCE</button>
           </div>
-          <div class="divide-y divide-hairline">
-            <div class="py-4 first:pt-0">
-              <div class="flex justify-between items-baseline mb-1"><h3 class="font-medium text-sm text-obsidian">The Quadcopter Limit</h3><span class="font-mono text-[10px] text-caption">20–40 MIN</span></div>
-              <p class="text-sm text-graphite leading-relaxed">Sustaining vertical lift via powered rotors drains batteries rapidly, making multi-rotors impractical for pipelines, borders, or wide-area corridors.</p>
+          <div class="flex items-center gap-3 flex-1 min-w-[180px] max-w-xs">
+            <label for="explode-slider" class="font-mono text-[10px] tracking-[0.08em] text-caption whitespace-nowrap">DISASSEMBLE</label>
+            <input id="explode-slider" type="range" min="0" max="100" value="0" class="eng-slider" aria-label="Disassemble airframe" />
+            <span id="explode-val" class="font-mono text-[11px] font-medium text-obsidian tabular w-9 text-right">00%</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="hidden sm:flex items-center border border-hairline divide-x divide-hairline">
+              <button id="btn-zoom-out" type="button" aria-label="Zoom out" title="Zoom out" class="font-mono text-[11px] px-2.5 py-1.5 bg-canvas text-graphite hover:text-obsidian cursor-pointer transition-colors">&#8722;</button>
+              <button id="btn-zoom-in" type="button" aria-label="Zoom in" title="Zoom in" class="font-mono text-[11px] px-2.5 py-1.5 bg-canvas text-graphite hover:text-obsidian cursor-pointer transition-colors">+</button>
             </div>
-            <div class="py-4">
-              <div class="flex justify-between items-baseline mb-1"><h3 class="font-medium text-sm text-obsidian">Human-Dependent Navigation</h3><span class="font-mono text-[10px] text-caption">RUNWAY &amp; CREW</span></div>
-              <p class="text-sm text-graphite leading-relaxed">Legacy fixed-wing drones demand runways, heavy catapults, and specialist pilots for recovery—inflating operating overhead.</p>
-            </div>
-            <div class="py-4">
-              <div class="flex justify-between items-baseline mb-1"><h3 class="font-medium text-sm text-obsidian">Delayed Intelligence</h3><span class="font-mono text-[10px] text-caption">POST-FLIGHT</span></div>
-              <p class="text-sm text-graphite leading-relaxed">Post-mission offloading introduces critical latency when responding to pipeline leaks, maritime incursions, or environmental violations.</p>
+            <div class="flex items-center border border-hairline divide-x divide-hairline">
+              <button id="btn-gnd-terrain" type="button" class="font-mono text-[10px] tracking-[0.08em] px-3 py-1.5 bg-obsidian text-white cursor-pointer transition-colors">TERRAIN</button>
+              <button id="btn-gnd-studio" type="button" class="font-mono text-[10px] tracking-[0.08em] px-3 py-1.5 bg-canvas text-graphite hover:text-obsidian cursor-pointer transition-colors">STUDIO</button>
             </div>
           </div>
         </div>
-        <div class="reveal">
-          <div class="font-mono text-[10px] tracking-[0.1em] text-obsidian pb-3 mb-5 border-b border-obsidian flex justify-between">
-            <span>RECONAUT ARCHITECTURE</span><span>FIXED-WING ISR</span>
-          </div>
-          <div class="divide-y divide-hairline mb-6">
-            <div class="py-4 first:pt-0">
-              <div class="flex justify-between items-baseline mb-1"><h3 class="font-medium text-sm text-obsidian">High Endurance</h3><span class="font-mono text-[10px] text-obsidian font-medium">3×–5× DURATION</span></div>
-              <p class="text-sm text-graphite leading-relaxed">High-aspect-ratio NACA-2412 composite wings generate efficient aerodynamic lift for 2+ hour sorties without battery swaps.</p>
+      </div>
+    </section>
+
+    <section aria-label="Key specifications" class="bg-canvas border-b border-hairline">
+      <div class="max-w-[1440px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-hairline">
+        <div class="p-6 sm:p-8 reveal">
+          <div class="font-mono text-2xl sm:text-3xl font-medium text-obsidian tabular mb-1">2–3 hrs</div>
+          <div class="text-xs font-medium text-obsidian">Flight Endurance</div>
+          <div class="font-mono text-[10px] text-caption mt-0.5">3× TO 5× LONGER THAN QUADCOPTERS</div>
+        </div>
+        <div class="p-6 sm:p-8 reveal">
+          <div class="font-mono text-2xl sm:text-3xl font-medium text-obsidian tabular mb-1">100+ km</div>
+          <div class="text-xs font-medium text-obsidian">Single-Flight Range</div>
+          <div class="font-mono text-[10px] text-caption mt-0.5">50 KM+ OPERATING RADIUS</div>
+        </div>
+        <div class="p-6 sm:p-8 reveal">
+          <div class="font-mono text-2xl sm:text-3xl font-medium text-obsidian tabular mb-1">100 km/h</div>
+          <div class="text-xs font-medium text-obsidian">Onboard Edge AI</div>
+          <div class="font-mono text-[10px] text-caption mt-0.5">NVIDIA JETSON ORIN</div>
+        </div>
+        <div class="p-6 sm:p-8 reveal">
+          <div class="font-mono text-2xl sm:text-3xl font-medium text-obsidian tabular mb-1">0 m</div>
+          <div class="text-xs font-medium text-obsidian">Runway Needed</div>
+          <div class="font-mono text-[10px] text-caption mt-0.5">HAND-RAIL LAUNCH &amp; BELLY LANDING</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-why" aria-labelledby="h-why" class="bg-canvas border-b border-hairline">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 py-20 lg:py-24">
+        <div class="mb-12 reveal">
+          <div class="font-mono text-[10px] tracking-[0.12em] text-caption mb-2">01 / DESIGN RATIONALE</div>
+          <h2 id="h-why" class="font-sans font-semibold text-3xl sm:text-4xl tracking-ed text-obsidian">Why Fixed-Wing</h2>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
+          <article class="reveal">
+            <div class="font-mono text-[10px] tracking-[0.1em] text-caption pb-3 mb-5 border-b border-obsidian flex justify-between">
+              <span>WHERE QUADCOPTERS FALL SHORT</span><span>MULTI-ROTOR LIMITS</span>
             </div>
-            <div class="py-4">
-              <div class="flex justify-between items-baseline mb-1"><h3 class="font-medium text-sm text-obsidian">Extended Range</h3><span class="font-mono text-[10px] text-obsidian font-medium">100+ KM</span></div>
-              <p class="text-sm text-graphite leading-relaxed">Covers hundreds of kilometers per flight across linear infrastructure, coastal zones, and remote reserves.</p>
+            <div class="divide-y divide-hairline">
+              <div class="py-4 first:pt-0">
+                <div class="flex justify-between items-baseline mb-1"><h3 class="font-medium text-sm text-obsidian">Short Battery Life</h3><span class="font-mono text-[10px] text-caption">20–40 MIN</span></div>
+                <p class="text-sm text-graphite leading-relaxed">Spinning four rotors to stay in the air burns through batteries fast. That makes quadcopters impractical for long pipelines, borders, or wide-area patrols.</p>
+              </div>
+              <div class="py-4">
+                <div class="flex justify-between items-baseline mb-1"><h3 class="font-medium text-sm text-obsidian">Runways &amp; Extra Crew</h3><span class="font-mono text-[10px] text-caption">LEGACY PLANES</span></div>
+                <p class="text-sm text-graphite leading-relaxed">Older fixed-wing drones usually need a flat runway, a heavy catapult, and a trained pilot to bring them down safely—adding cost and setup time on every flight.</p>
+              </div>
+              <div class="py-4">
+                <div class="flex justify-between items-baseline mb-1"><h3 class="font-medium text-sm text-obsidian">Waiting Until Landing</h3><span class="font-mono text-[10px] text-caption">POST-FLIGHT</span></div>
+                <p class="text-sm text-graphite leading-relaxed">Reviewing SD cards after the drone returns means you find out about a leak, fire, or intrusion hours too late.</p>
+              </div>
             </div>
-            <div class="py-4">
-              <div class="flex justify-between items-baseline mb-1"><h3 class="font-medium text-sm text-obsidian">Autonomous Recovery</h3><span class="font-mono text-[10px] text-obsidian font-medium">ZERO RUNWAY</span></div>
-              <p class="text-sm text-graphite leading-relaxed">Vision-assisted belly-landing algorithms and handheld rail launch eliminate runways, heavy ground gear, and specialist pilot overhead.</p>
+          </article>
+          <article class="reveal">
+            <div class="font-mono text-[10px] tracking-[0.1em] text-obsidian pb-3 mb-5 border-b border-obsidian flex justify-between">
+              <span>HOW RECONAUT SOLVES IT</span><span>FIXED-WING DESIGN</span>
             </div>
-          </div>
-          <div class="border border-hairline bg-alabaster p-4 space-y-3 font-mono text-[10px]">
+            <div class="divide-y divide-hairline mb-6">
+              <div class="py-4 first:pt-0">
+                <div class="flex justify-between items-baseline mb-1"><h3 class="font-medium text-sm text-obsidian">Gliding Efficiency</h3><span class="font-mono text-[10px] text-obsidian font-medium">2–3 HOURS</span></div>
+                <p class="text-sm text-graphite leading-relaxed">High-aspect-ratio NACA-2412 composite wings do the lifting instead of motors, stretching flight time to 2–3 hours on a single battery pack.</p>
+              </div>
+              <div class="py-4">
+                <div class="flex justify-between items-baseline mb-1"><h3 class="font-medium text-sm text-obsidian">100+ km Single-Flight Range</h3><span class="font-mono text-[10px] text-obsidian font-medium">LONG CORRIDORS</span></div>
+                <p class="text-sm text-graphite leading-relaxed">Covers over 100 kilometers in one sortie, making it practical to inspect remote corridors, coastlines, and reserves without constant battery swaps.</p>
+              </div>
+              <div class="py-4">
+                <div class="flex justify-between items-baseline mb-1"><h3 class="font-medium text-sm text-obsidian">Rail Launch &amp; Belly Landing</h3><span class="font-mono text-[10px] text-obsidian font-medium">NO RUNWAY</span></div>
+                <p class="text-sm text-graphite leading-relaxed">Launches from a portable hand-held rail and lands itself on its carbon belly skid using onboard vision—no airstrip or specialist pilot required.</p>
+              </div>
+            </div>
+            <div class="border border-hairline bg-alabaster p-4 space-y-3 font-mono text-[10px]">
+              <div>
+                <div class="flex justify-between mb-1"><span class="text-obsidian">RECONAUT FIXED-WING</span><span class="text-obsidian">180 MIN</span></div>
+                <div class="w-full h-1.5 bg-hairline"><div class="h-full bg-obsidian" style="width:100%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span class="text-caption">STANDARD QUADCOPTER</span><span class="text-caption">35 MIN</span></div>
+                <div class="w-full h-1.5 bg-hairline"><div class="h-full bg-caption" style="width:20%"></div></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-airframe" aria-labelledby="h-airframe" class="topo-surface border-b border-hairline">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 py-20 lg:py-24">
+        <div class="mb-12 reveal">
+          <div class="font-mono text-[10px] tracking-[0.12em] text-caption mb-2">02 / HARDWARE &amp; SOFTWARE</div>
+          <h2 id="h-airframe" class="font-sans font-semibold text-3xl sm:text-4xl tracking-ed text-obsidian">Inside the Airframe</h2>
+        </div>
+        <div class="grid md:grid-cols-3 border border-hairline bg-canvas divide-y md:divide-y-0 md:divide-x divide-hairline mb-12 reveal">
+          <article class="p-7 flex flex-col justify-between">
             <div>
-              <div class="flex justify-between mb-1"><span class="text-obsidian">RECONAUT FIXED-WING ENDURANCE</span><span class="text-obsidian">180 MIN</span></div>
-              <div class="w-full h-1.5 bg-hairline"><div class="h-full bg-obsidian" style="width:100%"></div></div>
+              <div class="font-mono text-[10px] text-caption mb-3">02.1 // COMPUTE</div>
+              <h3 class="font-semibold text-base text-obsidian mb-2">Onboard AI</h3>
+              <p class="text-sm text-graphite leading-relaxed">An onboard NVIDIA Jetson Orin runs object detection and anomaly alerts at up to 100 km/h, even when the drone is completely offline.</p>
             </div>
+            <div class="mt-5 pt-3 border-t border-hairline font-mono text-[10px] flex justify-between"><span>NVIDIA JETSON ORIN</span><span class="text-caption">REAL-TIME</span></div>
+          </article>
+          <article class="p-7 flex flex-col justify-between">
             <div>
-              <div class="flex justify-between mb-1"><span class="text-caption">STANDARD QUADCOPTER ENDURANCE</span><span class="text-caption">35 MIN</span></div>
-              <div class="w-full h-1.5 bg-hairline"><div class="h-full bg-caption" style="width:20%"></div></div>
+              <div class="font-mono text-[10px] text-caption mb-3">02.2 // STRUCTURE</div>
+              <h3 class="font-semibold text-base text-obsidian mb-2">Composite Airframe</h3>
+              <p class="text-sm text-graphite leading-relaxed">Carbon and Kevlar NACA-2412 wings with blended winglets and a V-tail keep drag low and hold steady in winds up to 40 km/h.</p>
             </div>
-          </div>
+            <div class="mt-5 pt-3 border-t border-hairline font-mono text-[10px] flex justify-between"><span>NACA-2412 + V-TAIL</span><span class="text-caption">CARBON / KEVLAR</span></div>
+          </article>
+          <article class="p-7 flex flex-col justify-between">
+            <div>
+              <div class="font-mono text-[10px] text-caption mb-3">02.3 // AUTOPILOT</div>
+              <h3 class="font-semibold text-base text-obsidian mb-2">Flight Software</h3>
+              <p class="text-sm text-graphite leading-relaxed">Built on ArduPilot and PX4 with custom Python modules for thermal soaring, wind compensation, and smart battery management.</p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-hairline font-mono text-[10px] flex justify-between"><span>ARDUPILOT / PX4</span><span class="text-caption">CUSTOM PYTHON</span></div>
+          </article>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <section id="sec-core" class="topo-surface border-b border-hairline">
-    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 py-20 lg:py-24">
-      <div class="mb-12 reveal">
-        <div class="font-mono text-[10px] tracking-[0.12em] text-caption mb-2">02 / SYSTEMS ENGINEERING</div>
-        <h2 class="font-sans font-semibold text-3xl sm:text-4xl tracking-ed text-obsidian">Technical Core &amp; Subsystem Architecture</h2>
-      </div>
-      <div class="grid md:grid-cols-3 border border-hairline bg-canvas divide-y md:divide-y-0 md:divide-x divide-hairline mb-12 reveal">
-        <div class="p-7 flex flex-col justify-between">
-          <div>
-            <div class="font-mono text-[10px] text-caption mb-3">02.1 // COMPUTE</div>
-            <h3 class="font-semibold text-base text-obsidian mb-2">Edge-AI Processing</h3>
-            <p class="text-sm text-graphite leading-relaxed">Onboard NVIDIA Jetson/Orin modules execute real-time computer vision at up to 100 km/h—delivering local object detection and anomaly alerts even in disconnected environments.</p>
+        <div class="bg-canvas border border-hairline reveal">
+          <div class="px-6 py-3.5 border-b border-hairline flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-[10px] tracking-[0.1em] text-obsidian font-medium">INTERACTIVE PARTS BREAKDOWN</span>
+            <span class="font-mono text-[10px] text-caption">SELECT ANY PART TO DISASSEMBLE &amp; FOCUS IN 3D</span>
           </div>
-          <div class="mt-5 pt-3 border-t border-hairline font-mono text-[10px] flex justify-between"><span>NVIDIA JETSON ORIN</span><span class="text-caption">ONBOARD</span></div>
-        </div>
-        <div class="p-7 flex flex-col justify-between">
-          <div>
-            <div class="font-mono text-[10px] text-caption mb-3">02.2 // AIRFRAME</div>
-            <h3 class="font-semibold text-base text-obsidian mb-2">Aerodynamic Optimization</h3>
-            <p class="text-sm text-graphite leading-relaxed">SolidWorks CFD-optimized chined composite monocoque and NACA-2412 wings with blended winglets maximize Lift-to-Drag ratio while maintaining high-wind stability.</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[620px]">
+              <thead>
+                <tr class="border-b border-hairline font-mono text-[10px] tracking-[0.08em] text-caption bg-alabaster">
+                  <th class="py-3 px-6 font-medium">ID</th>
+                  <th class="py-3 px-6 font-medium">PART</th>
+                  <th class="py-3 px-6 font-medium">MATERIAL / SPEC</th>
+                  <th class="py-3 px-6 font-medium">MASS</th>
+                  <th class="py-3 px-6 font-medium text-right">ACTION</th>
+                </tr>
+              </thead>
+              <tbody id="bom-tbody" class="divide-y divide-hairline text-xs sm:text-sm"></tbody>
+            </table>
           </div>
-          <div class="mt-5 pt-3 border-t border-hairline font-mono text-[10px] flex justify-between"><span>NACA-2412 + V-TAIL</span><span class="text-caption">CARBON / KEVLAR</span></div>
-        </div>
-        <div class="p-7 flex flex-col justify-between">
-          <div>
-            <div class="font-mono text-[10px] text-caption mb-3">02.3 // AVIONICS</div>
-            <h3 class="font-semibold text-base text-obsidian mb-2">Advanced Avionics</h3>
-            <p class="text-sm text-graphite leading-relaxed">Custom Python wrappers over ArduPilot/PX4 govern autonomous thermal-soaring and weather-adaptive energy management for extended persistence.</p>
-          </div>
-          <div class="mt-5 pt-3 border-t border-hairline font-mono text-[10px] flex justify-between"><span>ARDUPILOT / PX4</span><span class="text-caption">THERMAL SOAR</span></div>
         </div>
       </div>
+    </section>
 
-      <div class="bg-canvas border border-hairline reveal">
-        <div class="px-6 py-3.5 border-b border-hairline flex flex-wrap items-center justify-between gap-2">
-          <span class="font-mono text-[10px] tracking-[0.1em] text-obsidian font-medium">INTERACTIVE SUBSYSTEM DIRECTORY</span>
-          <span class="font-mono text-[10px] text-caption">SELECT A SUBSYSTEM TO DISASSEMBLE &amp; FOCUS IN 3D</span>
+    <section id="sec-uses" aria-labelledby="h-uses" class="bg-canvas border-b border-hairline">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 py-20 lg:py-24">
+        <div class="mb-12 reveal">
+          <div class="font-mono text-[10px] tracking-[0.12em] text-caption mb-2">03 / REAL-WORLD MISSIONS</div>
+          <h2 id="h-uses" class="font-sans font-semibold text-3xl sm:text-4xl tracking-ed text-obsidian">Where It Flies</h2>
         </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse min-w-[620px]">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 border border-hairline divide-y sm:divide-y-0 sm:divide-x divide-hairline reveal">
+          <article class="p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-[10px] text-caption">01 // CORRIDORS</span>
+                <svg class="w-5 h-5 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h18M7 8v8M17 8v8M12 6v12"/></svg>
+              </div>
+              <h3 class="font-semibold text-base text-obsidian mb-2">Pipelines &amp; Rail</h3>
+              <p class="text-sm text-graphite leading-relaxed">Spots leaks, encroachments, and track or line damage along hundreds of kilometers of utility and rail corridors.</p>
+            </div>
+            <div class="mt-6 pt-3 border-t border-hairline font-mono text-[10px] text-obsidian">CORRIDOR INSPECTION</div>
+          </article>
+          <article class="p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-[10px] text-caption">02 // CONSERVATION</span>
+                <svg class="w-5 h-5 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l7 14H5L12 3zM12 17v4"/></svg>
+              </div>
+              <h3 class="font-semibold text-base text-obsidian mb-2">Forests &amp; Wildlife</h3>
+              <p class="text-sm text-graphite leading-relaxed">Day and night thermal watch over remote parks to catch early wildfires, illegal logging, and poaching.</p>
+            </div>
+            <div class="mt-6 pt-3 border-t border-hairline font-mono text-[10px] text-obsidian">24/7 THERMAL WATCH</div>
+          </article>
+          <article class="p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-[10px] text-caption">03 // PATROL</span>
+                <svg class="w-5 h-5 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>
+              </div>
+              <h3 class="font-semibold text-base text-obsidian mb-2">Coastlines &amp; Borders</h3>
+              <p class="text-sm text-graphite leading-relaxed">Long-range maritime and border patrol with automatic vessel tracking and continuous wide-area coverage.</p>
+            </div>
+            <div class="mt-6 pt-3 border-t border-hairline font-mono text-[10px] text-obsidian">MARITIME PATROL</div>
+          </article>
+          <article class="p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="font-mono text-[10px] text-caption">04 // AGRICULTURE</span>
+                <svg class="w-5 h-5 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 19h16M4 14l4-4 4 4 8-8"/></svg>
+              </div>
+              <h3 class="font-semibold text-base text-obsidian mb-2">Large-Scale Farming</h3>
+              <p class="text-sm text-graphite leading-relaxed">Multispectral crop health and irrigation mapping across thousands of acres in a single flight.</p>
+            </div>
+            <div class="mt-6 pt-3 border-t border-hairline font-mono text-[10px] text-obsidian">MULTISPECTRAL MAPPING</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-compare" aria-labelledby="h-compare" class="bg-obsidian text-white border-b border-darkHairline">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 py-20 lg:py-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+          <div>
+            <div class="font-mono text-[10px] tracking-[0.12em] text-caption mb-2">04 / SIDE-BY-SIDE</div>
+            <h2 id="h-compare" class="font-sans font-semibold text-3xl sm:text-4xl tracking-ed text-white">Fixed-Wing vs. Quadcopters</h2>
+          </div>
+          <p class="font-mono text-[11px] text-caption max-w-sm">HOW RECONAUT V1 COMPARES TO TYPICAL MULTI-ROTOR DRONES.</p>
+        </div>
+        <div class="border border-darkHairline overflow-x-auto reveal">
+          <table class="w-full text-left border-collapse min-w-[600px]">
             <thead>
-              <tr class="border-b border-hairline font-mono text-[10px] tracking-[0.08em] text-caption bg-alabaster">
-                <th class="py-3 px-6 font-medium">ID</th>
-                <th class="py-3 px-6 font-medium">SUBSYSTEM</th>
-                <th class="py-3 px-6 font-medium">SPECIFICATION</th>
-                <th class="py-3 px-6 font-medium">MASS</th>
-                <th class="py-3 px-6 font-medium text-right">ACTION</th>
+              <tr class="border-b border-darkHairline font-mono text-[10px] tracking-[0.1em] text-caption">
+                <th class="py-3.5 px-6 font-medium">METRIC</th>
+                <th class="py-3.5 px-6 font-medium text-white border-l border-darkHairline bg-white/[0.03]">RECONAUT V1</th>
+                <th class="py-3.5 px-6 font-medium border-l border-darkHairline">STANDARD QUADCOPTERS</th>
               </tr>
             </thead>
-            <tbody id="bom-tbody" class="divide-y divide-hairline text-xs sm:text-sm"></tbody>
+            <tbody id="matrix-tbody" class="divide-y divide-darkHairline font-mono text-xs sm:text-sm tabular"></tbody>
           </table>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="sec-markets" class="bg-canvas border-b border-hairline">
-    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 py-20 lg:py-24">
-      <div class="mb-12 reveal">
-        <div class="font-mono text-[10px] tracking-[0.12em] text-caption mb-2">03 / DEPLOYMENT SECTORS</div>
-        <h2 class="font-sans font-semibold text-3xl sm:text-4xl tracking-ed text-obsidian">Target Markets: Large-Scale Applications</h2>
-      </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 border border-hairline divide-y sm:divide-y-0 sm:divide-x divide-hairline reveal">
-        <div class="p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-[10px] text-caption">01 // CORRIDORS</span>
-              <svg class="w-5 h-5 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h18M7 8v8M17 8v8M12 6v12"/></svg>
-            </div>
-            <h3 class="font-semibold text-base text-obsidian mb-2">Linear Infrastructure</h3>
-            <p class="text-sm text-graphite leading-relaxed">Automated leak detection, right-of-way encroachment alerts, and structural inspection across thousands of miles of pipelines and rail lines.</p>
-          </div>
-          <div class="mt-6 pt-3 border-t border-hairline font-mono text-[10px] text-obsidian">PIPELINE &amp; RAIL</div>
+    <section id="sec-roadmap" aria-labelledby="h-roadmap" class="bg-canvas border-b border-hairline">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 py-20 lg:py-24">
+        <div class="mb-12 reveal">
+          <div class="font-mono text-[10px] tracking-[0.12em] text-caption mb-2">05 / BUILD PLAN</div>
+          <h2 id="h-roadmap" class="font-sans font-semibold text-3xl sm:text-4xl tracking-ed text-obsidian">Roadmap &amp; How It's Sold</h2>
         </div>
-        <div class="p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-[10px] text-caption">02 // CONSERVATION</span>
-              <svg class="w-5 h-5 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l7 14H5L12 3zM12 17v4"/></svg>
-            </div>
-            <h3 class="font-semibold text-base text-obsidian mb-2">Environmental Protection</h3>
-            <p class="text-sm text-graphite leading-relaxed">24/7 thermal and EO surveillance across national parks to detect illegal logging, poaching, and wildfire ignition in inaccessible terrain.</p>
-          </div>
-          <div class="mt-6 pt-3 border-t border-hairline font-mono text-[10px] text-obsidian">24/7 NIGHT EO/IR</div>
+        <div class="grid md:grid-cols-3 border border-hairline divide-y md:divide-y-0 md:divide-x divide-hairline mb-12 reveal">
+          <article class="p-7">
+            <div class="flex justify-between font-mono text-[10px] mb-3"><span class="text-obsidian font-medium">STAGE 01</span><span class="text-crimson">ACTIVE</span></div>
+            <h3 class="font-semibold text-base text-obsidian mb-2">1.5 m Composite Prototype</h3>
+            <p class="text-sm text-graphite leading-relaxed">Building and flying the 1.5 m carbon prototype, validating 60-minute endurance, and tuning the autopilot flight envelope.</p>
+          </article>
+          <article class="p-7">
+            <div class="flex justify-between font-mono text-[10px] mb-3"><span class="text-obsidian font-medium">STAGE 02</span><span class="text-caption">NEXT</span></div>
+            <h3 class="font-semibold text-base text-obsidian mb-2">Full Autonomy</h3>
+            <p class="text-sm text-graphite leading-relaxed">Automated handheld rail launch, vision-guided belly landings, and real-time onboard obstacle avoidance.</p>
+          </article>
+          <article class="p-7">
+            <div class="flex justify-between font-mono text-[10px] mb-3"><span class="text-obsidian font-medium">STAGE 03</span><span class="text-caption">FUTURE</span></div>
+            <h3 class="font-semibold text-base text-obsidian mb-2">Solar-Assisted Wings</h3>
+            <p class="text-sm text-graphite leading-relaxed">Thin-film solar cells laminated directly into the wing skins with smart power routing for multi-day flights.</p>
+          </article>
         </div>
-        <div class="p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-[10px] text-caption">03 // SOVEREIGNTY</span>
-              <svg class="w-5 h-5 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>
-            </div>
-            <h3 class="font-semibold text-base text-obsidian mb-2">Border &amp; Maritime Security</h3>
-            <p class="text-sm text-graphite leading-relaxed">Long-range coastal and EEZ patrol with automated vessel classification, smuggling interdiction support, and continuous border monitoring.</p>
-          </div>
-          <div class="mt-6 pt-3 border-t border-hairline font-mono text-[10px] text-obsidian">EEZ PATROL</div>
-        </div>
-        <div class="p-7 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span class="font-mono text-[10px] text-caption">04 // AGRITECH</span>
-              <svg class="w-5 h-5 text-obsidian" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19h16M4 14l4-4 4 4 8-8"/></svg>
-            </div>
-            <h3 class="font-semibold text-base text-obsidian mb-2">Precision Agriculture</h3>
-            <p class="text-sm text-graphite leading-relaxed">Industrial-scale multispectral NDVI mapping to diagnose crop stress, irrigation faults, and pest pressure across thousands of acres.</p>
-          </div>
-          <div class="mt-6 pt-3 border-t border-hairline font-mono text-[10px] text-obsidian">MULTISPECTRAL NDVI</div>
+        <div class="grid lg:grid-cols-2 border border-hairline bg-alabaster divide-y lg:divide-y-0 lg:divide-x divide-hairline reveal">
+          <article class="p-7 sm:p-9">
+            <div class="font-mono text-[10px] tracking-[0.1em] text-caption mb-1.5">01 / HARDWARE</div>
+            <h3 class="font-semibold text-xl text-obsidian tracking-ed mb-3">Buy the System</h3>
+            <p class="text-sm text-graphite leading-relaxed">A complete ready-to-fly kit: carbon/Kevlar airframe, handheld rail launcher, ground control station, long-range radio link, and onboard AI computer.</p>
+          </article>
+          <article class="p-7 sm:p-9">
+            <div class="font-mono text-[10px] tracking-[0.1em] text-caption mb-1.5">02 / ONGOING</div>
+            <h3 class="font-semibold text-xl text-obsidian tracking-ed mb-3">Fleet Support</h3>
+            <p class="text-sm text-graphite leading-relaxed">Optional monthly support covering scheduled airframe inspections, updated AI detection models, and airspace firmware compliance.</p>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="sec-matrix" class="bg-obsidian text-white border-b border-darkHairline">
-    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 py-20 lg:py-24">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
-        <div>
-          <div class="font-mono text-[10px] tracking-[0.12em] text-caption mb-2">04 / COMPETITIVE BENCHMARK</div>
-          <h2 class="font-sans font-semibold text-3xl sm:text-4xl tracking-ed text-white">Operational Performance Matrix</h2>
-        </div>
-        <p class="font-mono text-[11px] text-caption max-w-sm">RECONAUT FIXED-WING VS STANDARD MULTI-ROTOR PLATFORMS.</p>
-      </div>
-      <div class="border border-darkHairline overflow-x-auto reveal">
-        <table class="w-full text-left border-collapse min-w-[600px]">
-          <thead>
-            <tr class="border-b border-darkHairline font-mono text-[10px] tracking-[0.1em] text-caption">
-              <th class="py-3.5 px-6 font-medium">PARAMETER</th>
-              <th class="py-3.5 px-6 font-medium text-white border-l border-darkHairline bg-white/[0.03]">RECONAUT (FIXED-WING)</th>
-              <th class="py-3.5 px-6 font-medium border-l border-darkHairline">STANDARD QUADCOPTERS</th>
-            </tr>
-          </thead>
-          <tbody id="matrix-tbody" class="divide-y divide-darkHairline font-mono text-xs sm:text-sm tabular"></tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="sec-roadmap" class="bg-canvas border-b border-hairline">
-    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 py-20 lg:py-24">
-      <div class="mb-12 reveal">
-        <div class="font-mono text-[10px] tracking-[0.12em] text-caption mb-2">05 / EXECUTION &amp; COMMERCIALIZATION</div>
-        <h2 class="font-sans font-semibold text-3xl sm:text-4xl tracking-ed text-obsidian">Product Roadmap &amp; Revenue Model</h2>
-      </div>
-      <div class="grid md:grid-cols-3 border border-hairline divide-y md:divide-y-0 md:divide-x divide-hairline mb-12 reveal">
-        <div class="p-7">
-          <div class="flex justify-between font-mono text-[10px] mb-3"><span class="text-obsidian font-medium">PHASE 01</span><span class="text-crimson">ACTIVE</span></div>
-          <h3 class="font-semibold text-base text-obsidian mb-2">Core Platform</h3>
-          <p class="text-sm text-graphite leading-relaxed">1.5m wingspan composite prototype with 60-minute endurance, flight control integration, autonomous navigation, and envelope validation.</p>
-        </div>
-        <div class="p-7">
-          <div class="flex justify-between font-mono text-[10px] mb-3"><span class="text-obsidian font-medium">PHASE 02</span><span class="text-caption">AUTONOMY</span></div>
-          <h3 class="font-semibold text-base text-obsidian mb-2">Autonomous Operations</h3>
-          <p class="text-sm text-graphite leading-relaxed">Handheld rail auto-launch, computer-vision precision belly-landing flare control, and real-time edge-AI obstacle avoidance.</p>
-        </div>
-        <div class="p-7">
-          <div class="flex justify-between font-mono text-[10px] mb-3"><span class="text-obsidian font-medium">PHASE 03</span><span class="text-caption">PERSISTENT</span></div>
-          <h3 class="font-semibold text-base text-obsidian mb-2">Extended Endurance</h3>
-          <p class="text-sm text-graphite leading-relaxed">Thin-film solar photovoltaic cells laminated into wing skins with intelligent power allocation for multi-day persistent surveillance.</p>
-        </div>
-      </div>
-      <div class="grid lg:grid-cols-2 border border-hairline bg-alabaster divide-y lg:divide-y-0 lg:divide-x divide-hairline reveal">
-        <div class="p-7 sm:p-9">
-          <div class="font-mono text-[10px] tracking-[0.1em] text-caption mb-1.5">01 / DIRECT PURCHASE</div>
-          <h3 class="font-semibold text-xl text-obsidian tracking-ed mb-3">The Acquisition Phase</h3>
-          <p class="text-sm text-graphite leading-relaxed">Turnkey sale of the complete fixed-wing system: carbon/Kevlar airframe, handheld rail launcher, Ground Control Station, long-range telemetry, and onboard edge-AI compute.</p>
-        </div>
-        <div class="p-7 sm:p-9">
-          <div class="font-mono text-[10px] tracking-[0.1em] text-caption mb-1.5">02 / MONTHLY MAINTENANCE CONTRACTS</div>
-          <h3 class="font-semibold text-xl text-obsidian tracking-ed mb-3">The Assurance Phase</h3>
-          <p class="text-sm text-graphite leading-relaxed">Recurring fleet assurance covering scheduled spar and actuator inspections, continuous edge-AI detection library updates, and airspace regulatory firmware compliance.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="sec-contact" class="topo-surface">
-    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 py-20 lg:py-24">
-      <div class="grid lg:grid-cols-12 gap-12">
-        <div class="lg:col-span-7 reveal">
-          <div class="font-mono text-[10px] tracking-[0.12em] text-caption mb-2">06 / THE ASK &amp; PARTNERSHIPS</div>
-          <h2 class="font-sans font-semibold text-3xl sm:text-4xl tracking-ed text-obsidian mb-4">Early-Stage Prototype Program</h2>
-          <p class="text-sm text-graphite leading-relaxed mb-6 max-w-xl">Seeking early-stage capital to transition from validated aerodynamic design to carbon-fiber flight hardware, avionics integration, and field trials.</p>
-          <ul class="space-y-1.5 text-xs sm:text-sm text-graphite mb-7 max-w-xl list-disc list-inside">
-            <li>Carbon fiber airframe construction and structural load testing</li>
-            <li>NVIDIA Jetson/Orin processing modules and EO/IR sensor integration</li>
-            <li>Long-range telemetry and Ground Control Station development</li>
-            <li>Flight testing infrastructure and airspace regulatory certification</li>
-            <li>Initial production tooling for limited-batch manufacturing</li>
-          </ul>
-          <div class="grid grid-cols-3 border border-hairline bg-canvas divide-x divide-hairline max-w-xl">
-            <div class="p-4"><div class="font-mono text-sm font-medium text-obsidian tabular">06 MO</div><div class="text-xs text-graphite mt-0.5">First Flight</div></div>
-            <div class="p-4"><div class="font-mono text-sm font-medium text-obsidian tabular">12 MO</div><div class="text-xs text-graphite mt-0.5">Customer Trials</div></div>
-            <div class="p-4"><div class="font-mono text-sm font-medium text-obsidian tabular">18 MO</div><div class="text-xs text-graphite mt-0.5">Commercial Prod.</div></div>
-          </div>
-        </div>
-        <div class="lg:col-span-5 reveal">
-          <div class="bg-canvas border border-hairline p-7 sm:p-8 flex flex-col justify-between h-full">
-            <div>
-              <div class="font-mono text-[10px] tracking-[0.1em] text-caption pb-3 mb-5 border-b border-hairline">DIRECT LEADERSHIP CONTACT</div>
-              <div class="mb-6">
-                <div class="font-sans font-semibold text-lg text-obsidian">Debraj Ghosh</div>
-                <div class="font-mono text-[11px] text-graphite mt-0.5">Founder &amp; Principal Engineer</div>
-              </div>
+    <section id="sec-contact" aria-labelledby="h-contact" class="topo-surface">
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 py-20 lg:py-24">
+        <div class="grid lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-7 reveal">
+            <div class="font-mono text-[10px] tracking-[0.12em] text-caption mb-2">06 / GET IN TOUCH</div>
+            <h2 id="h-contact" class="font-sans font-semibold text-3xl sm:text-4xl tracking-ed text-obsidian mb-4">Building the First Flight Hardware</h2>
+            <p class="text-sm text-graphite leading-relaxed mb-8 max-w-xl">RECONAUT is raising early backing to move from finished aerodynamic design to carbon flight prototypes, avionics integration, and real-world field testing.</p>
+            <div class="grid grid-cols-3 border border-hairline bg-canvas divide-x divide-hairline max-w-xl">
+              <div class="p-4"><div class="font-mono text-sm font-medium text-obsidian tabular">6 MO</div><div class="text-xs text-graphite mt-0.5">First Flight</div></div>
+              <div class="p-4"><div class="font-mono text-sm font-medium text-obsidian tabular">12 MO</div><div class="text-xs text-graphite mt-0.5">Field Trials</div></div>
+              <div class="p-4"><div class="font-mono text-sm font-medium text-obsidian tabular">18 MO</div><div class="text-xs text-graphite mt-0.5">Production</div></div>
             </div>
-            <div class="pt-5 border-t border-hairline space-y-4">
+          </div>
+          <div class="lg:col-span-5 reveal">
+            <div class="bg-canvas border border-hairline p-7 sm:p-8 flex flex-col justify-between h-full">
               <div>
-                <div class="font-mono text-[10px] tracking-[0.1em] text-caption mb-1.5">DIRECT EMAIL</div>
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <a id="contact-email-link" href="#sec-contact" rel="noopener noreferrer" referrerpolicy="no-referrer" class="font-mono text-xs sm:text-sm text-obsidian hover:text-crimson transition-colors">d•••••9851@gmail.com</a>
-                  <div class="flex items-center gap-1.5">
-                    <button id="btn-reveal-email" type="button" class="font-mono text-[10px] tracking-[0.08em] px-2.5 py-1.5 border border-hairline text-graphite hover:border-obsidian hover:text-obsidian cursor-pointer transition-colors">REVEAL</button>
-                    <button id="btn-copy-email" type="button" class="font-mono text-[10px] tracking-[0.08em] px-3 py-1.5 border border-obsidian text-obsidian hover:bg-obsidian hover:text-white cursor-pointer transition-colors">COPY EMAIL</button>
-                  </div>
+                <div class="font-mono text-[10px] tracking-[0.1em] text-caption pb-3 mb-5 border-b border-hairline">FOUNDER</div>
+                <div class="mb-6">
+                  <div class="font-sans font-semibold text-lg text-obsidian">Debraj Ghosh</div>
+                  <div class="font-mono text-[11px] text-graphite mt-0.5">Founder &amp; Principal Engineer</div>
                 </div>
               </div>
-              <div class="pt-4 border-t border-hairline flex items-center justify-between">
-                <span class="font-mono text-[10px] tracking-[0.1em] text-caption">LINKEDIN</span>
-                <a id="contact-linkedin-link" href="https://www.linkedin.com/in/debraj23" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" class="font-mono text-xs text-obsidian hover:text-crimson transition-colors">linkedin.com/in/debraj23 &#8599;</a>
+              <div class="pt-5 border-t border-hairline space-y-4">
+                <div>
+                  <div class="font-mono text-[10px] tracking-[0.1em] text-caption mb-1.5">EMAIL</div>
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <a id="contact-email-link" href="#sec-contact" rel="noopener noreferrer" referrerpolicy="no-referrer" class="font-mono text-xs sm:text-sm text-obsidian hover:text-crimson transition-colors">d•••••9851@gmail.com</a>
+                    <div class="flex items-center gap-1.5">
+                      <button id="btn-reveal-email" type="button" class="font-mono text-[10px] tracking-[0.08em] px-2.5 py-1.5 border border-hairline text-graphite hover:border-obsidian hover:text-obsidian cursor-pointer transition-colors">REVEAL</button>
+                      <button id="btn-copy-email" type="button" class="font-mono text-[10px] tracking-[0.08em] px-3 py-1.5 border border-obsidian text-obsidian hover:bg-obsidian hover:text-white cursor-pointer transition-colors">COPY EMAIL</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="pt-4 border-t border-hairline flex items-center justify-between">
+                  <span class="font-mono text-[10px] tracking-[0.1em] text-caption">LINKEDIN</span>
+                  <a id="contact-linkedin-link" href="https://www.linkedin.com/in/debraj23" target="_blank" rel="noopener noreferrer nofollow" referrerpolicy="no-referrer" class="font-mono text-xs text-obsidian hover:text-crimson transition-colors">linkedin.com/in/debraj23 &#8599;</a>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-    <footer class="border-t border-hairline bg-canvas py-5">
-      <div class="max-w-[1440px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[10px] text-caption">
-        <div class="flex items-center gap-3">
-          <span class="inline-flex items-center justify-center bg-[#1e242b] px-2.5 py-1 rounded">
-            <img id="footer-logo" src="./image.png?v=3" alt="RECONAUT" class="h-5 w-auto object-contain rounded-sm" referrerpolicy="no-referrer" draggable="false" />
-          </span>
-          <span>&copy; 2026 Debraj Ghosh / RECONAUT. All Rights Reserved.</span>
-        </div>
-        <span class="hidden md:inline text-obsidian/60">STRICT CSP // ZERO-SINK DOM GUARD // NO-REFERRER</span>
-        <span>LONG-ENDURANCE FIXED-WING AUTONOMOUS RECONNAISSANCE</span>
+    </section>
+  </main>
+
+  <footer class="border-t border-hairline bg-canvas py-5">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[10px] text-caption">
+      <div class="flex items-center gap-3">
+        <span class="inline-flex items-center justify-center bg-[#161B22] px-2 py-1 rounded-sm">
+          <img id="footer-logo" src="./image.png?v=3" alt="RECONAUT" class="h-5 w-auto object-contain rounded-sm" referrerpolicy="no-referrer" draggable="false" />
+        </span>
+        <span>&copy; 2026 RECONAUT. All rights reserved.</span>
       </div>
-    </footer>
-  </section>
+      <span>Built in India &middot; Fixed-Wing Autonomous UAV</span>
+    </div>
+  </footer>
 
   <script type="module">
     import * as THREE from 'three';
@@ -478,7 +529,7 @@
 
     const host = (location.hostname || '').toLowerCase();
     const isProdHost = host === 'itzdebraj.github.io' || host === 'reconaut.com' || host.endsWith('.reconaut.com');
-    const isAllowedHost = !host || host === 'localhost' || host === '127.0.0.1' || host.endsWith('.github.io') || isProdHost || window.self !== window.top;
+    const isAllowedHost = !host || host === 'localhost' || host === '127.0.0.1' || host.endsWith('.github.io') || host.endsWith('.pages.dev') || isProdHost || window.self !== window.top;
     if (!isAllowedHost && location.protocol.startsWith('http')) {
       document.body.textContent = 'UNAUTHORIZED DEPLOYMENT ORIGIN';
       throw new Error('Origin restricted');
@@ -506,7 +557,7 @@
       }
     });
 
-    const ALLOWED_ANCHORS = createMap({ viewport: 1, 'sec-gap': 1, 'sec-core': 1, 'sec-markets': 1, 'sec-matrix': 1, 'sec-roadmap': 1, 'sec-contact': 1 });
+    const ALLOWED_ANCHORS = createMap({ viewport: 1, 'sec-why': 1, 'sec-airframe': 1, 'sec-uses': 1, 'sec-compare': 1, 'sec-roadmap': 1, 'sec-contact': 1 });
     function sanitizeLocation() {
       try {
         const raw = location.hash.slice(1);
@@ -549,11 +600,31 @@
         img.addEventListener('error', () => {
           const box = img.parentElement;
           if (!box) return;
-          const badge = document.createElement('span');
-          badge.className = 'font-mono text-xs font-medium tracking-[0.16em] text-white px-1';
-          badge.textContent = 'RECONAUT';
-          box.replaceChildren(badge);
+          const wrap = document.createElement('span');
+          wrap.className = 'inline-flex items-center gap-1.5 px-1';
+          const mono = document.createElement('span');
+          mono.className = 'inline-flex items-center justify-center w-5 h-5 bg-crimson text-white font-mono text-[11px] font-semibold rounded-sm';
+          mono.textContent = 'R';
+          const lbl = document.createElement('span');
+          lbl.className = 'font-mono text-xs font-medium tracking-[0.16em] text-white';
+          lbl.textContent = 'RECONAUT';
+          wrap.append(mono, lbl);
+          box.replaceChildren(wrap);
         }, { once: true });
+      }
+    }
+
+    {
+      const mobBtn = $('btn-mobile-menu'), mobNav = $('mobile-nav');
+      if (mobBtn && mobNav) {
+        mobBtn.addEventListener('click', () => {
+          const open = mobNav.classList.toggle('hidden') === false;
+          mobBtn.setAttribute('aria-expanded', String(open));
+        });
+        mobNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+          mobNav.classList.add('hidden');
+          mobBtn.setAttribute('aria-expanded', 'false');
+        }));
       }
     }
 
@@ -597,25 +668,25 @@
     document.addEventListener('securitypolicyviolation', () => showToast('SECURITY POLICY ENFORCED — RESOURCE BLOCKED'));
 
     const MATRIX_DATA = deepFreeze([
-      ['Flight Time', '120 – 180 Minutes', '20 – 40 Minutes'],
-      ['Area Covered', 'High (50km+ radius)', 'Low (<5km radius)'],
-      ['On-board AI', 'Real-time Edge Analysis', 'Usually Post-Processed'],
-      ['Stability', 'High in Windy Conditions', 'Struggles in High Wind'],
-      ['Launch System', 'Autonomous Rail / Catapult', 'Manual Hand Launch'],
-      ['Operational Range', '100+ km', '5–10 km'],
-      ['Weather Tolerance', 'Up to 40 km/h winds', 'Limited to 20 km/h'],
-      ['Payload Capacity', '500–1000g', '200–500g']
+      ['Flight Time', '120–180 min', '20–40 min'],
+      ['Area Covered', '50 km+ radius', '<5 km'],
+      ['Onboard AI', 'Real-time onboard', 'Post-flight'],
+      ['Wind Stability', 'Steady up to 40 km/h', 'Struggles past 20 km/h'],
+      ['Launch', 'Handheld rail', 'Manual hand launch'],
+      ['Range', '100+ km', '5–10 km'],
+      ['Wind Limit', '40 km/h', '20 km/h'],
+      ['Payload', '500–1,000 g', '200–500 g']
     ]);
 
     const SUBSYSTEMS = deepFreeze([
-      { id: 'RN-NOSE', name: 'Ogive RF Radome', mat: 'Quartz-Epoxy Composite', mass: '0.16 kg', desc: 'Flush-mated low-observable nose radome housing forward telemetry antennas and pitot pressure port.' },
-      { id: 'RN-HATCH', name: 'Dorsal Avionics Hatch', mat: 'Satin Carbon-Kevlar', mass: '0.12 kg', desc: 'Contoured upper SATCOM and avionics access fairing with flush quarter-turn fasteners.' },
-      { id: 'RN-AI', name: 'Edge-AI Core (Jetson Orin)', mat: 'Anodized 6061-T6 / PCB', mass: '0.24 kg', desc: 'Real-time onboard neural inference engine executing target detection at 100 km/h cruise.' },
-      { id: 'RN-FC', name: 'Flight Controller (PX4)', mat: 'Isolated IMU Enclosure', mass: '0.09 kg', desc: 'Triple-redundant vibration-damped autopilot running autonomous thermal-soaring wrappers.' },
-      { id: 'RN-BAT', name: '6S Li-Ion Structural Pack', mat: 'High-Density 21700 Array', mass: '0.78 kg', desc: 'Center-of-gravity battery module delivering 120–180 minutes of continuous endurance.' },
-      { id: 'RN-SPAR', name: 'Recessed Carbon Main Spar', mat: 'Pultruded T700 Carbon', mass: '0.28 kg', desc: 'Internal wing box spar nested inside the 28% chord thickness envelope for high-G load paths.' },
-      { id: 'RN-GIMBAL', name: 'Ventral EO/IR & Laser Gimbal', mat: 'Anodized Ti / Sapphire / Ge', mass: '0.42 kg', desc: '2-axis stabilized multi-sensor ball with sapphire EO optics, germanium FLIR, and laser designator.' },
-      { id: 'RN-ORD', name: 'Under-Wing Micro-Missiles', mat: 'Composite / Ruby Seeker', mass: '0.48 kg', desc: 'Low-observable precision-guided micro-munitions mounted on swept carbon airfoil pylons.' }
+      { id: 'RN-NOSE', name: 'Ogive RF Radome', mat: 'Quartz-Epoxy Composite', mass: '0.16 kg', desc: 'Flush-mated composite nose cone housing forward telemetry antennas and the pitot airspeed tube.' },
+      { id: 'RN-HATCH', name: 'Dorsal Avionics Hatch', mat: 'Satin Carbon-Kevlar', mass: '0.12 kg', desc: 'Contoured upper access panel with flush quarter-turn fasteners for quick battery and compute swaps.' },
+      { id: 'RN-AI', name: 'Edge-AI Core (Jetson Orin)', mat: 'Anodized 6061-T6 / PCB', mass: '0.24 kg', desc: 'Onboard neural inference module running real-time object detection at cruise speeds up to 100 km/h.' },
+      { id: 'RN-FC', name: 'Flight Controller (PX4)', mat: 'Isolated IMU Enclosure', mass: '0.09 kg', desc: 'Vibration-damped autopilot running custom Python modules for thermal soaring and wind compensation.' },
+      { id: 'RN-BAT', name: '6S Li-Ion Structural Pack', mat: 'High-Density 21700 Array', mass: '0.78 kg', desc: 'Center-of-gravity battery pack delivering 2 to 3 hours of continuous flight endurance.' },
+      { id: 'RN-SPAR', name: 'Recessed Carbon Main Spar', mat: 'Pultruded T700 Carbon', mass: '0.28 kg', desc: 'Internal wing spar nested inside the 28% chord thickness envelope to carry high-G flight loads.' },
+      { id: 'RN-GIMBAL', name: 'Ventral EO/IR & Laser Gimbal', mat: 'Anodized Ti / Sapphire / Ge', mass: '0.42 kg', desc: '2-axis stabilized turret with sapphire EO optics, germanium thermal camera, and laser designator.' },
+      { id: 'RN-ORD', name: 'Under-Wing Micro-Missiles', mat: 'Composite / Ruby Seeker', mass: '0.48 kg', desc: 'Precision-guided micro-munitions carried on low-drag swept carbon pylons.' }
     ]);
 
     const mkCell = (cls, txt) => { const td = document.createElement('td'); td.className = cls; td.textContent = txt; return td; };
@@ -1491,7 +1562,7 @@
         }
         setHud('phase', elPhase, 'INTERACTIVE INSPECTION');
       } else if (!state.inCinema) {
-        setHud('phase', elPhase, 'AUTONOMOUS ISR — INTERACTIVE');
+        setHud('phase', elPhase, 'AUTONOMOUS FLIGHT — INTERACTIVE');
       }
     }
     slider.addEventListener('input', e => setExplode(e.target.value));
@@ -1682,7 +1753,7 @@
           setHud('ias', elIAS, `${(ease * 84).toFixed(1).padStart(4, '0')} KM/H`);
           setHud('agl', elAGL, `${(1.8 + ease * 42).toFixed(1).padStart(5, '0')} M`);
         } else if (ct < 8.0) {
-          setHud('phase', elPhase, 'AUTONOMOUS ISR CRUISE');
+          setHud('phase', elPhase, 'AUTONOMOUS CRUISE');
           const u = (ct - 3.3) / 4.7, s = u * u * (3 - 2 * u);
           launcherGroup.visible = false;
           droneRoot.position.set(0, 0.35 + Math.sin(t * 1.4) * 0.06, 0);
@@ -1701,7 +1772,7 @@
           state.inCinema = false;
           controls.enabled = true;
           controls.target.set(droneRoot.position.x, droneRoot.position.y - 0.12, droneRoot.position.z);
-          setHud('phase', elPhase, 'AUTONOMOUS ISR — INTERACTIVE');
+          setHud('phase', elPhase, 'AUTONOMOUS FLIGHT — INTERACTIVE');
         }
       } else {
         const inspecting = state.explode > 0.02;
